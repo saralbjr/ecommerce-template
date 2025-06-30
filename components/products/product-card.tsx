@@ -7,8 +7,9 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ShoppingCart } from "lucide-react";
 import { useCart } from "@/components/providers/cart-provider";
+import { WishlistButton } from "@/components/wishlist/wishlist-button";
 import { useState } from "react";
-import { toast } from "sonner";
+import { appToast } from "@/lib/toast-config";
 
 interface ProductCardProps {
   product: {
@@ -30,17 +31,9 @@ export function ProductCard({ product }: ProductCardProps) {
     setLoading(true);
     try {
       await addToCart(product._id, 1);
-      toast.success("Added to cart!", {
-        description: `${product.name} has been added to your cart`,
-        style: { background: "#22c55e", color: "white" },
-        className: "border-green-600",
-      });
+      appToast.addToCart(product.name);
     } catch (err) {
-      toast.error("Failed to add to cart", {
-        description: "Please try again.",
-        style: { background: "#ef4444", color: "white" },
-        className: "border-red-600",
-      });
+      appToast.error("Failed to add item to cart. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -59,6 +52,14 @@ export function ProductCard({ product }: ProductCardProps) {
           <Badge variant="secondary" className="capitalize">
             {product.category}
           </Badge>
+        </div>
+        <div className="absolute top-2 right-2">
+          <WishlistButton
+            productId={product._id}
+            size="sm"
+            variant="ghost"
+            className="bg-white/90 hover:bg-white text-gray-600 hover:text-red-500"
+          />
         </div>
       </div>
       <CardContent className="p-4">
@@ -79,7 +80,7 @@ export function ProductCard({ product }: ProductCardProps) {
               size="sm"
               onClick={handleAddToCart}
               disabled={loading}
-              className="flex items-center gap-1"
+              className="flex items-center gap-1 hover:bg-green-600 transition-colors"
             >
               <ShoppingCart className="h-4 w-4" />
               {loading ? "Adding..." : "Add"}

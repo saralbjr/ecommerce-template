@@ -40,7 +40,7 @@ export async function GET(req: NextRequest) {
 
     // Filtering
     const search = searchParams.get("search");
-    const status = searchParams.get("status") as OrderStatus | null;
+    const status = searchParams.get("status") as string | null;
     const startDate = searchParams.get("startDate");
     const endDate = searchParams.get("endDate");
 
@@ -50,13 +50,18 @@ export async function GET(req: NextRequest) {
     if (search) {
       filter.$or = [
         { orderNumber: { $regex: search, $options: "i" } },
-        { "shippingAddress.fullName": { $regex: search, $options: "i" } },
+        { "shippingAddress.name": { $regex: search, $options: "i" } },
         { "shippingAddress.email": { $regex: search, $options: "i" } },
       ];
     }
 
-    if (status) {
-      filter.status = status;
+    if (status && status !== "all") {
+      if (status === "user-cancelled") {
+        filter.orderStatus = "cancelled";
+        filter.notes = { $regex: "\\[CANCELLED BY USER\\]", $options: "i" };
+      } else {
+        filter.orderStatus = status as OrderStatus;
+      }
     }
 
     if (startDate || endDate) {
@@ -77,8 +82,8 @@ export async function GET(req: NextRequest) {
 
     // Execute query
     const orders = await Order.find(filter)
-      .populate("user", "name email")
-      .populate("items.product", "name image")
+      .populate("userId", "name email")
+      .populate("items.productId", "name image")
       .sort(sort)
       .skip(skip)
       .limit(limit);
@@ -188,18 +193,20 @@ export async function POST(req: NextRequest) {
 
     // Create new order
     const newOrder = await Order.create({
-      user: userId,
+      userId: userId,
       items,
-      totalAmount,
-      status,
+      total: totalAmount,
+      orderStatus: status,
       shippingAddress,
-      paymentInfo,
+      paymentMethod: paymentInfo.method,
+      paymentStatus: paymentInfo.status,
+      subtotal: totalAmount,
     });
 
     // Populate the created order
     const populatedOrder = await Order.findById(newOrder._id)
-      .populate("user", "name email")
-      .populate("items.product", "name image");
+      .populate("userId", "name email")
+      .populate("items.productId", "name image");
 
     // Log the action
     await logOrderAction(

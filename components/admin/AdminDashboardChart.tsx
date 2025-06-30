@@ -43,9 +43,12 @@ export default function AdminDashboardChart({
     labels: stats.salesMonths || ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
     datasets: [
       {
-        label: "Sales",
+        label: "Sales Revenue",
         data: stats.salesData || [0, 0, 0, 0, 0, 0],
-        backgroundColor: "rgba(59, 130, 246, 0.5)",
+        backgroundColor: "rgba(59, 130, 246, 0.8)",
+        borderColor: "rgba(59, 130, 246, 1)",
+        borderWidth: 2,
+        borderRadius: 4,
       },
     ],
   };
@@ -54,9 +57,12 @@ export default function AdminDashboardChart({
     labels: stats.salesMonths || ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
     datasets: [
       {
-        label: "Users",
+        label: "New Users",
         data: stats.usersData || [0, 0, 0, 0, 0, 0],
-        backgroundColor: "rgba(16, 185, 129, 0.5)",
+        backgroundColor: "rgba(16, 185, 129, 0.8)",
+        borderColor: "rgba(16, 185, 129, 1)",
+        borderWidth: 2,
+        borderRadius: 4,
       },
     ],
   };
@@ -65,9 +71,12 @@ export default function AdminDashboardChart({
     labels: stats.salesMonths || ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
     datasets: [
       {
-        label: "Products",
+        label: "New Products",
         data: stats.productsData || [0, 0, 0, 0, 0, 0],
-        backgroundColor: "rgba(251, 191, 36, 0.5)",
+        backgroundColor: "rgba(251, 191, 36, 0.8)",
+        borderColor: "rgba(251, 191, 36, 1)",
+        borderWidth: 2,
+        borderRadius: 4,
       },
     ],
   };
@@ -76,9 +85,12 @@ export default function AdminDashboardChart({
     labels: stats.salesMonths || ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
     datasets: [
       {
-        label: "Orders",
+        label: "New Orders",
         data: stats.ordersData || [0, 0, 0, 0, 0, 0],
-        backgroundColor: "rgba(239, 68, 68, 0.5)",
+        backgroundColor: "rgba(239, 68, 68, 0.8)",
+        borderColor: "rgba(239, 68, 68, 1)",
+        borderWidth: 2,
+        borderRadius: 4,
       },
     ],
   };
@@ -96,38 +108,62 @@ export default function AdminDashboardChart({
 
   const pieData = {
     labels: stats.categoryLabels || [
-      "Skincare",
-      "Makeup",
-      "Haircare",
-      "Fragrance",
+      "Sunscreen",
+      "Foundation",
+      "Moisturizer",
+      "Serum",
+      "Cleanser",
     ],
     datasets: [
       {
         label: "Product Categories",
-        data: stats.categoryData || [0, 0, 0, 0],
+        data: stats.categoryData || [0, 0, 0, 0, 0],
         backgroundColor: [
-          "rgba(59, 130, 246, 0.7)",
-          "rgba(16, 185, 129, 0.7)",
-          "rgba(251, 191, 36, 0.7)",
-          "rgba(239, 68, 68, 0.7)",
+          "rgba(59, 130, 246, 0.8)",
+          "rgba(16, 185, 129, 0.8)",
+          "rgba(251, 191, 36, 0.8)",
+          "rgba(239, 68, 68, 0.8)",
+          "rgba(139, 92, 246, 0.8)",
         ],
-        borderWidth: 1,
+        borderColor: [
+          "rgba(59, 130, 246, 1)",
+          "rgba(16, 185, 129, 1)",
+          "rgba(251, 191, 36, 1)",
+          "rgba(239, 68, 68, 1)",
+          "rgba(139, 92, 246, 1)",
+        ],
+        borderWidth: 2,
       },
     ],
   };
 
   const doughnutData = {
-    labels: stats.orderStatusLabels || ["Completed", "Pending", "Cancelled"],
+    labels: stats.orderStatusLabels || [
+      "Pending",
+      "Processing",
+      "Shipped",
+      "Delivered",
+      "Cancelled",
+    ],
     datasets: [
       {
         label: "Order Status",
-        data: stats.orderStatusData || [0, 0, 0],
+        data: stats.orderStatusData || [0, 0, 0, 0, 0],
         backgroundColor: [
-          "rgba(16, 185, 129, 0.7)",
-          "rgba(59, 130, 246, 0.7)",
-          "rgba(239, 68, 68, 0.7)",
+          "rgba(251, 191, 36, 0.8)",
+          "rgba(59, 130, 246, 0.8)",
+          "rgba(139, 92, 246, 0.8)",
+          "rgba(16, 185, 129, 0.8)",
+          "rgba(239, 68, 68, 0.8)",
         ],
-        borderWidth: 1,
+        borderColor: [
+          "rgba(251, 191, 36, 1)",
+          "rgba(59, 130, 246, 1)",
+          "rgba(139, 92, 246, 1)",
+          "rgba(16, 185, 129, 1)",
+          "rgba(239, 68, 68, 1)",
+        ],
+        borderWidth: 2,
       },
     ],
   };
@@ -145,97 +181,101 @@ export default function AdminDashboardChart({
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 flex flex-col items-center">
-        <h3 className="font-semibold mb-4">Monthly Sales</h3>
-        <Bar
-          data={barData}
-          options={{
-            ...chartOptions,
-            plugins: {
-              ...chartOptions.plugins,
-              title: { display: true, text: "Monthly Sales" },
-            },
-          }}
-        />
+    <div className="space-y-6">
+      {/* Main Charts - Sales and Revenue */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+          <h3 className="font-semibold mb-4 text-center">
+            Monthly Sales Revenue
+          </h3>
+          <Bar
+            data={barData}
+            options={{
+              ...chartOptions,
+              plugins: {
+                ...chartOptions.plugins,
+                title: { display: false },
+              },
+            }}
+          />
+        </div>
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+          <h3 className="font-semibold mb-4 text-center">Monthly Orders</h3>
+          <Bar
+            data={ordersData}
+            options={{
+              ...chartOptions,
+              plugins: {
+                ...chartOptions.plugins,
+                title: { display: false },
+              },
+            }}
+          />
+        </div>
       </div>
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 flex flex-col items-center">
-        <h3 className="font-semibold mb-4">Users</h3>
-        <Bar
-          data={usersData}
-          options={{
-            ...chartOptions,
-            plugins: {
-              ...chartOptions.plugins,
-              title: { display: true, text: "Users" },
-            },
-          }}
-        />
+
+      {/* Secondary Charts - Users and Products */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+          <h3 className="font-semibold mb-4 text-center">Monthly New Users</h3>
+          <Bar
+            data={usersData}
+            options={{
+              ...chartOptions,
+              plugins: {
+                ...chartOptions.plugins,
+                title: { display: false },
+              },
+            }}
+          />
+        </div>
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+          <h3 className="font-semibold mb-4 text-center">
+            Monthly New Products
+          </h3>
+          <Bar
+            data={productsData}
+            options={{
+              ...chartOptions,
+              plugins: {
+                ...chartOptions.plugins,
+                title: { display: false },
+              },
+            }}
+          />
+        </div>
       </div>
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 flex flex-col items-center">
-        <h3 className="font-semibold mb-4">Products</h3>
-        <Bar
-          data={productsData}
-          options={{
-            ...chartOptions,
-            plugins: {
-              ...chartOptions.plugins,
-              title: { display: true, text: "Products" },
-            },
-          }}
-        />
-      </div>
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 flex flex-col items-center">
-        <h3 className="font-semibold mb-4">Orders</h3>
-        <Bar
-          data={ordersData}
-          options={{
-            ...chartOptions,
-            plugins: {
-              ...chartOptions.plugins,
-              title: { display: true, text: "Orders" },
-            },
-          }}
-        />
-      </div>
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 flex flex-col items-center">
-        <h3 className="font-semibold mb-4">Revenue</h3>
-        <Bar
-          data={revenueData}
-          options={{
-            ...chartOptions,
-            plugins: {
-              ...chartOptions.plugins,
-              title: { display: true, text: "Revenue" },
-            },
-          }}
-        />
-      </div>
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 flex flex-col items-center">
-        <h3 className="font-semibold mb-4">Product Categories</h3>
-        <Pie
-          data={pieData}
-          options={{
-            ...chartOptions,
-            plugins: {
-              ...chartOptions.plugins,
-              title: { display: true, text: "Product Categories" },
-            },
-          }}
-        />
-      </div>
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 flex flex-col items-center">
-        <h3 className="font-semibold mb-4">Order Status</h3>
-        <Doughnut
-          data={doughnutData}
-          options={{
-            ...chartOptions,
-            plugins: {
-              ...chartOptions.plugins,
-              title: { display: true, text: "Order Status" },
-            },
-          }}
-        />
+
+      {/* Distribution Charts */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+          <h3 className="font-semibold mb-4 text-center">Product Categories</h3>
+          <Pie
+            data={pieData}
+            options={{
+              ...chartOptions,
+              plugins: {
+                ...chartOptions.plugins,
+                title: { display: false },
+              },
+            }}
+          />
+        </div>
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+          <h3 className="font-semibold mb-4 text-center">
+            Order Status Distribution
+          </h3>
+          <Doughnut
+            data={doughnutData}
+            options={{
+              ...chartOptions,
+              plugins: {
+                ...chartOptions.plugins,
+                title: { display: false },
+              },
+            }}
+          />
+        </div>
       </div>
     </div>
   );

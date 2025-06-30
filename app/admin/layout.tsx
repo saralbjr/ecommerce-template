@@ -146,15 +146,6 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     <div className="flex min-h-screen bg-gray-100 dark:bg-gray-900">
       {/* Desktop Sidebar */}
       <aside className="hidden md:flex flex-col w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700">
-        <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-          <Link href="/admin" className="flex items-center">
-            <ShoppingBag className="h-6 w-6 text-primary mr-2" />
-            <span className="text-xl font-bold">
-              Caress&Flawless Admin Panel
-            </span>
-          </Link>
-        </div>
-
         <nav className="flex-1 overflow-y-auto p-4">
           <ul className="space-y-1">
             {navItems.map((item, index) => (
@@ -213,25 +204,6 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             ))}
           </ul>
         </nav>
-
-        <div className="p-4 border-t border-gray-200 dark:border-gray-700">
-          <div className="flex items-center mb-4">
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium truncate">{user?.name}</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
-                {user?.email}
-              </p>
-            </div>
-          </div>
-          <Button
-            variant="outline"
-            className="w-full justify-start"
-            onClick={handleLogout}
-          >
-            <LogOut className="h-4 w-4 mr-2" />
-            Log out
-          </Button>
-        </div>
       </aside>
 
       {/* Mobile Sidebar */}

@@ -83,3 +83,32 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Custom toast styles to ensure white text */
+@layer components {
+  /* Sonner toast custom styles */
+  [data-sonner-toast] {
+    color: white !important;
+  }
+
+  [data-sonner-toast] * {
+    color: white !important;
+  }
+
+  [data-sonner-toast] [data-description] {
+    color: white !important;
+    opacity: 0.9;
+  }
+
+  [data-sonner-toast] [data-title] {
+    color: white !important;
+    font-weight: 600;
+  }
+
+  /* Ensure all text elements in toast are white */
+  [data-sonner-toast] div,
+  [data-sonner-toast] span,
+  [data-sonner-toast] p {
+    color: white !important;
+  }
+}

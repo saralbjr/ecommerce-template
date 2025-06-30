@@ -36,8 +36,8 @@ export async function GET(
 
     // Find order by ID
     const order = await Order.findById(params.id)
-      .populate("user", "name email")
-      .populate("items.product", "name image sku");
+      .populate("userId", "name email")
+      .populate("items.productId", "name image sku");
 
     if (!order) {
       return NextResponse.json(
@@ -119,15 +119,15 @@ export async function PUT(
 
     // Parse request body
     const body = await req.json();
-    const { status, shippingAddress, paymentInfo, shipment, notes } = body;
+    const { orderStatus, shippingAddress, paymentInfo, shipment, notes } = body;
 
     // Track changes for logging
     const changes: string[] = [];
 
     // Update order fields
-    if (status && status !== order.status) {
-      changes.push(`Status: ${order.status} → ${status}`);
-      order.status = status as OrderStatus;
+    if (orderStatus && orderStatus !== order.orderStatus) {
+      changes.push(`Order Status: ${order.orderStatus} → ${orderStatus}`);
+      order.orderStatus = orderStatus as OrderStatus;
     }
 
     if (shippingAddress) {
@@ -145,7 +145,7 @@ export async function PUT(
       order.shipment = shipment;
     }
 
-    if (notes && Array.isArray(notes)) {
+    if (notes && typeof notes === "string") {
       changes.push("Notes updated");
       order.notes = notes;
     }
@@ -155,8 +155,8 @@ export async function PUT(
 
     // Populate the updated order
     const updatedOrder = await Order.findById(params.id)
-      .populate("user", "name email")
-      .populate("items.product", "name image sku");
+      .populate("userId", "name email")
+      .populate("items.productId", "name image sku");
 
     // Log the action
     await logOrderAction(
@@ -229,8 +229,8 @@ export async function DELETE(
     // Store order info for logging
     const orderInfo = {
       orderNumber: order.orderNumber,
-      status: order.status,
-      totalAmount: order.totalAmount,
+      status: order.orderStatus,
+      totalAmount: order.total,
     };
 
     // Delete order

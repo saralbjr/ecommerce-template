@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { ShoppingCart, Trash2, Minus, Plus } from "lucide-react";
 import { useCart } from "@/components/providers/cart-provider";
+import { appToast } from "@/lib/toast-config";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -30,15 +31,26 @@ export function CartModal() {
 
   const handleQuantityChange = async (
     productId: string,
-    newQuantity: number
+    newQuantity: number,
+    productName: string
   ) => {
     if (newQuantity >= 1) {
-      await updateCartItem(productId, newQuantity);
+      try {
+        await updateCartItem(productId, newQuantity);
+        appToast.quantityUpdated(productName, newQuantity);
+      } catch (error) {
+        appToast.error("Failed to update quantity");
+      }
     }
   };
 
-  const handleRemoveItem = async (productId: string) => {
-    await removeFromCart(productId);
+  const handleRemoveItem = async (productId: string, productName: string) => {
+    try {
+      await removeFromCart(productId);
+      appToast.removeFromCart(productName);
+    } catch (error) {
+      appToast.error("Failed to remove item from cart");
+    }
   };
 
   const cartItemCount = getCartItemCount();
@@ -47,10 +59,15 @@ export function CartModal() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="relative">
-          <ShoppingCart className="h-4 w-4" />
+        <Button
+          variant="ghost"
+          size="icon"
+          className="relative group transition-all duration-300 hover:scale-110"
+          aria-label="Shopping Cart"
+        >
+          <ShoppingCart className="h-5 w-5 transition-all duration-300 group-hover:fill-green-500 group-hover:text-green-500" />
           {cartItemCount > 0 && (
-            <span className="absolute -top-2 -right-2 flex items-center justify-center h-5 w-5 rounded-full bg-red-600 text-white text-xs font-bold border-2 border-white shadow">
+            <span className="absolute -top-2 -right-2 h-5 w-5 bg-green-500 text-white text-xs rounded-full flex items-center justify-center animate-pulse">
               {cartItemCount}
             </span>
           )}
@@ -74,7 +91,7 @@ export function CartModal() {
               .map((item) => (
                 <div
                   key={item.product._id}
-                  className="flex items-center gap-4 p-4 border rounded-lg"
+                  className="flex items-center gap-4 p-4 border rounded-lg hover:shadow-md transition-shadow"
                 >
                   <div className="relative w-16 h-16 rounded-md overflow-hidden bg-muted">
                     <Image
@@ -101,15 +118,16 @@ export function CartModal() {
                         onClick={() =>
                           handleQuantityChange(
                             item.product._id,
-                            item.quantity - 1
+                            item.quantity - 1,
+                            item.product.name
                           )
                         }
                         disabled={item.quantity <= 1 || loading}
-                        className="h-6 w-6 p-0"
+                        className="h-6 w-6 p-0 hover:bg-red-50 hover:text-red-600"
                       >
                         <Minus className="h-3 w-3" />
                       </Button>
-                      <span className="text-sm min-w-[2rem] text-center">
+                      <span className="text-sm min-w-[2rem] text-center font-medium">
                         {item.quantity}
                       </span>
                       <Button
@@ -118,11 +136,12 @@ export function CartModal() {
                         onClick={() =>
                           handleQuantityChange(
                             item.product._id,
-                            item.quantity + 1
+                            item.quantity + 1,
+                            item.product.name
                           )
                         }
                         disabled={loading}
-                        className="h-6 w-6 p-0"
+                        className="h-6 w-6 p-0 hover:bg-green-50 hover:text-green-600"
                       >
                         <Plus className="h-3 w-3" />
                       </Button>
@@ -135,9 +154,12 @@ export function CartModal() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      onClick={() => handleRemoveItem(item.product._id)}
+                      onClick={() =>
+                        handleRemoveItem(item.product._id, item.product.name)
+                      }
                       disabled={loading}
-                      className="h-6 w-6 p-0 text-destructive hover:text-destructive"
+                      className="h-6 w-6 p-0 text-red-500 hover:bg-red-50 hover:text-red-600 transition-colors"
+                      title="Remove item"
                     >
                       <Trash2 className="h-3 w-3" />
                     </Button>

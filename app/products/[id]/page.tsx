@@ -3,11 +3,19 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { ShoppingCart, ArrowLeft, Star, Minus, Plus } from "lucide-react";
+import {
+  ShoppingCart,
+  ArrowLeft,
+  Star,
+  Minus,
+  Plus,
+  Heart,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useCart } from "@/components/providers/cart-provider";
+import { WishlistButton } from "@/components/wishlist/wishlist-button";
 import { Navbar } from "@/components/layout/navbar";
 
 interface ProductPageProps {
@@ -171,15 +179,23 @@ export default function ProductPage({ params }: ProductPageProps) {
             </div>
 
             <div className="pt-4">
-              <Button
-                size="lg"
-                className="w-full sm:w-auto"
-                onClick={handleAddToCart}
-                disabled={cartLoading}
-              >
-                <ShoppingCart className="h-5 w-5 mr-2" />
-                {cartLoading ? "Adding..." : "Add to Cart"}
-              </Button>
+              <div className="flex gap-3">
+                <Button
+                  size="lg"
+                  className="flex-1"
+                  onClick={handleAddToCart}
+                  disabled={cartLoading}
+                >
+                  <ShoppingCart className="h-5 w-5 mr-2" />
+                  {cartLoading ? "Adding..." : "Add to Cart"}
+                </Button>
+                <WishlistButton
+                  productId={product._id}
+                  size="lg"
+                  variant="outline"
+                  className="px-6"
+                />
+              </div>
             </div>
 
             <div className="border-t border-border pt-6 mt-6">
