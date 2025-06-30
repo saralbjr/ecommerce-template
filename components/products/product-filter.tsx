@@ -1,22 +1,22 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { 
-  Popover, 
-  PopoverContent, 
-  PopoverTrigger 
-} from '@/components/ui/popover';
-import { Filter } from 'lucide-react';
-import { Label } from '@/components/ui/label';
-import { Input } from '@/components/ui/input';
-import { 
-  Select, 
-  SelectContent, 
-  SelectItem, 
-  SelectTrigger, 
-  SelectValue 
-} from '@/components/ui/select';
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Filter } from "lucide-react";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface ProductFilterProps {
   currentCategory: string;
@@ -30,23 +30,23 @@ interface ProductFilterProps {
 }
 
 export function ProductFilter({
-  currentCategory = 'all',
-  currentMinPrice = '',
-  currentMaxPrice = '',
+  currentCategory = "all",
+  currentMinPrice = "",
+  currentMaxPrice = "",
   onApplyFilters,
 }: ProductFilterProps) {
   const [category, setCategory] = useState(currentCategory);
   const [minPrice, setMinPrice] = useState(currentMinPrice);
   const [maxPrice, setMaxPrice] = useState(currentMaxPrice);
   const [open, setOpen] = useState(false);
-  
+
   // Update state when props change
   useEffect(() => {
     setCategory(currentCategory);
     setMinPrice(currentMinPrice);
     setMaxPrice(currentMaxPrice);
   }, [currentCategory, currentMinPrice, currentMaxPrice]);
-  
+
   const handleApplyFilters = () => {
     onApplyFilters({
       category,
@@ -55,29 +55,25 @@ export function ProductFilter({
     });
     setOpen(false);
   };
-  
+
   const categories = [
-    { id: 'all', name: 'All Categories' },
-    { id: 'electronics', name: 'Electronics' },
-    { id: 'clothing', name: 'Clothing' },
-    { id: 'books', name: 'Books' },
-    { id: 'home', name: 'Home & Kitchen' },
-    { id: 'beauty', name: 'Beauty' },
-    { id: 'other', name: 'Other' },
+    { id: "all", name: "All Categories" },
+    { id: "sunscreen", name: "Sunscreen" },
+    { id: "foundation", name: "Foundation" },
+    { id: "moisturizer", name: "Moisturizer" },
+    { id: "serum", name: "Serum" },
+    { id: "cleanser", name: "Cleanser" },
   ];
-  
-  const isFiltersApplied = 
-    currentCategory !== 'all' || 
-    currentMinPrice !== '' || 
-    currentMaxPrice !== '';
-  
+
+  const isFiltersApplied =
+    currentCategory !== "all" ||
+    currentMinPrice !== "" ||
+    currentMaxPrice !== "";
+
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button 
-          variant="outline" 
-          className="border-dashed gap-1"
-        >
+        <Button variant="outline" className="border-dashed gap-1">
           <Filter className="h-4 w-4 mr-2" />
           Filters
           {isFiltersApplied && (
@@ -106,7 +102,7 @@ export function ProductFilter({
               </SelectContent>
             </Select>
           </div>
-          
+
           <div className="space-y-2">
             <Label htmlFor="price-range">Price Range</Label>
             <div className="flex items-center space-x-2">
@@ -131,11 +127,9 @@ export function ProductFilter({
               />
             </div>
           </div>
-          
+
           <div className="flex justify-end pt-2">
-            <Button onClick={handleApplyFilters}>
-              Apply Filters
-            </Button>
+            <Button onClick={handleApplyFilters}>Apply Filters</Button>
           </div>
         </div>
       </PopoverContent>

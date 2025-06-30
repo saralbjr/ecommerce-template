@@ -2,15 +2,12 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import Image from "next/image";
 import { format } from "date-fns";
 import { toast } from "sonner";
 import {
   Search,
-  Plus,
   Filter,
-  RefreshCw,
   MoreHorizontal,
   Edit,
   Trash2,
@@ -88,6 +85,7 @@ interface PaginationInfo {
 }
 
 export default function ProductsPage() {
+  const router = useRouter();
   const [products, setProducts] = useState<Product[]>([]);
   const [pagination, setPagination] = useState<PaginationInfo>({
     total: 0,
@@ -102,15 +100,10 @@ export default function ProductsPage() {
   const [sortBy, setSortBy] = useState("createdAt");
   const [sortOrder, setSortOrder] = useState("desc");
   const [productToDelete, setProductToDelete] = useState<string | null>(null);
-  const [categories, setCategories] = useState<{ _id: string; name: string }[]>(
-    []
-  );
-  const router = useRouter();
 
-  // Fetch products and categories on initial load
+  // Fetch products on initial load
   useEffect(() => {
     fetchProducts();
-    fetchCategories();
   }, [pagination.page, pagination.limit, sortBy, sortOrder]);
 
   const fetchProducts = async () => {
@@ -141,21 +134,6 @@ export default function ProductsPage() {
       toast.error("Failed to load products");
     } finally {
       setIsLoading(false);
-    }
-  };
-
-  const fetchCategories = async () => {
-    try {
-      const response = await fetch("/api/admin/categories?limit=200");
-      const data = await response.json();
-      if (response.ok) {
-        setCategories(data.categories);
-      } else {
-        throw new Error(data.error || "Failed to fetch categories");
-      }
-    } catch (error) {
-      console.error("Error fetching categories:", error);
-      toast.error("Failed to load categories for filtering.");
     }
   };
 
@@ -266,11 +244,13 @@ export default function ProductsPage() {
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="all">All Categories</SelectItem>
-                          {categories.map((cat) => (
-                            <SelectItem key={cat._id} value={cat._id}>
-                              {cat.name}
-                            </SelectItem>
-                          ))}
+                          <SelectItem value="sunscreen">Sunscreen</SelectItem>
+                          <SelectItem value="foundation">Foundation</SelectItem>
+                          <SelectItem value="moisturizer">
+                            Moisturizer
+                          </SelectItem>
+                          <SelectItem value="serum">Serum</SelectItem>
+                          <SelectItem value="cleanser">Cleanser</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -443,9 +423,8 @@ export default function ProductsPage() {
                       </TableCell>
                       <TableCell>
                         <Badge variant="outline">
-                          {categories.find(
-                            (cat) => cat._id === product.category
-                          )?.name || product.category}
+                          {product.category.charAt(0).toUpperCase() +
+                            product.category.slice(1)}
                         </Badge>
                       </TableCell>
                       <TableCell>Rs.{product.price.toFixed(2)}</TableCell>
@@ -483,14 +462,6 @@ export default function ProductsPage() {
                             >
                               <Edit className="h-4 w-4 mr-2" />
                               Edit
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
-                              onClick={() =>
-                                router.push(`/products/${product._id}`)
-                              }
-                            >
-                              <Eye className="h-4 w-4 mr-2" />
-                              View
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <AlertDialog>

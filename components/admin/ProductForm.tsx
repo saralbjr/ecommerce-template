@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -79,10 +79,6 @@ export default function ProductForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [tagInput, setTagInput] = useState("");
   const [galleryInput, setGalleryInput] = useState("");
-  const [categories, setCategories] = useState<{ _id: string; name: string }[]>(
-    []
-  );
-  const [isLoadingCategories, setIsLoadingCategories] = useState(false);
   const router = useRouter();
 
   // Initialize form with default values or existing product data
@@ -109,28 +105,6 @@ export default function ProductForm({
           isActive: true,
         },
   });
-
-  // Fetch categories
-  useEffect(() => {
-    const fetchCategories = async () => {
-      setIsLoadingCategories(true);
-      try {
-        const response = await fetch("/api/admin/categories?limit=500"); // Fetch all
-        const data = await response.json();
-        if (response.ok) {
-          setCategories(data.categories);
-        } else {
-          throw new Error(data.error || "Failed to fetch categories");
-        }
-      } catch (error) {
-        console.error("Error fetching categories:", error);
-        toast.error("Failed to load categories.");
-      } finally {
-        setIsLoadingCategories(false);
-      }
-    };
-    fetchCategories();
-  }, []);
 
   // Handle form submission
   const onSubmit = async (data: ProductFormValues) => {
@@ -277,17 +251,11 @@ export default function ProductForm({
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {isLoadingCategories ? (
-                        <SelectItem value="loading" disabled>
-                          Loading categories...
-                        </SelectItem>
-                      ) : (
-                        categories.map((category) => (
-                          <SelectItem key={category._id} value={category._id}>
-                            {category.name}
-                          </SelectItem>
-                        ))
-                      )}
+                      <SelectItem value="sunscreen">Sunscreen</SelectItem>
+                      <SelectItem value="foundation">Foundation</SelectItem>
+                      <SelectItem value="moisturizer">Moisturizer</SelectItem>
+                      <SelectItem value="serum">Serum</SelectItem>
+                      <SelectItem value="cleanser">Cleanser</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />

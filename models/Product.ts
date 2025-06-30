@@ -85,7 +85,7 @@ const ProductSchema = new mongoose.Schema<IProduct>(
       type: String,
       required: [true, "Please provide a product category"],
       enum: {
-        values: ["electronics", "clothing", "books", "home", "beauty", "other"],
+        values: ["sunscreen", "foundation", "moisturizer", "serum", "cleanser"],
         message: "{VALUE} is not a valid category",
       },
       index: true,

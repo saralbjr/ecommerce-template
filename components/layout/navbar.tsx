@@ -24,6 +24,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { CartModal } from "@/components/cart/cart-drawer";
 
 interface User {
   _id: string;
@@ -134,12 +135,8 @@ export function Navbar() {
 
           {/* User actions */}
           <div className="hidden md:flex items-center space-x-4">
-            {/* Cart button */}
-            <Link href="/cart">
-              <Button variant="ghost" size="icon" aria-label="Shopping Cart">
-                <ShoppingCart className="h-5 w-5" />
-              </Button>
-            </Link>
+            {/* Cart modal */}
+            <CartModal />
 
             {/* User menu / auth buttons */}
             {user ? (
@@ -235,13 +232,10 @@ export function Navbar() {
                   </div>
 
                   <div className="mt-auto space-y-4 pt-4 border-t">
-                    <Link
-                      href="/cart"
-                      className="flex items-center py-2 px-3 rounded-md text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-                    >
-                      <ShoppingCart className="h-5 w-5 mr-3" />
-                      Cart
-                    </Link>
+                    {/* Cart modal for mobile */}
+                    <div className="px-3">
+                      <CartModal />
+                    </div>
 
                     {user ? (
                       <>

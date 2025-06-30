@@ -1,14 +1,14 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
-import { ProductCard } from '@/components/products/product-card';
-import { Pagination } from '@/components/ui/pagination';
-import { ProductFilter } from '@/components/products/product-filter';
-import { ProductSort } from '@/components/products/product-sort';
-import { Button } from '@/components/ui/button';
-import { RefreshCw } from 'lucide-react';
-import { Skeleton } from '@/components/ui/skeleton';
+import { useState, useEffect } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
+import { ProductCard } from "@/components/products/product-card";
+import { Pagination } from "@/components/ui/pagination";
+import { ProductFilter } from "@/components/products/product-filter";
+import { ProductSort } from "@/components/products/product-sort";
+import { Button } from "@/components/ui/button";
+import { RefreshCw } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface Product {
   _id: string;
@@ -36,81 +36,83 @@ export function ProductGrid() {
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  
+
   const searchParams = useSearchParams();
   const router = useRouter();
-  
+
   // Get current search params
-  const page = searchParams.get('page') || '1';
-  const category = searchParams.get('category') || 'all';
-  const sortBy = searchParams.get('sortBy') || 'createdAt';
-  const sortOrder = searchParams.get('sortOrder') || 'desc';
-  const minPrice = searchParams.get('minPrice') || '';
-  const maxPrice = searchParams.get('maxPrice') || '';
-  const search = searchParams.get('search') || '';
-  
+  const page = searchParams.get("page") || "1";
+  const category = searchParams.get("category") || "all";
+  const sortBy = searchParams.get("sortBy") || "createdAt";
+  const sortOrder = searchParams.get("sortOrder") || "desc";
+  const minPrice = searchParams.get("minPrice") || "";
+  const maxPrice = searchParams.get("maxPrice") || "";
+  const search = searchParams.get("search") || "";
+
   // Fetch products based on filters
   useEffect(() => {
     const fetchProducts = async () => {
       setLoading(true);
       setError(null);
-      
+
       try {
         // Build query string from search params
         const queryParams = new URLSearchParams();
-        queryParams.set('page', page);
-        queryParams.set('limit', '12');
-        
-        if (category && category !== 'all') {
-          queryParams.set('category', category);
+        queryParams.set("page", page);
+        queryParams.set("limit", "12");
+
+        if (category && category !== "all") {
+          queryParams.set("category", category);
         }
-        
+
         if (sortBy) {
-          queryParams.set('sortBy', sortBy);
+          queryParams.set("sortBy", sortBy);
         }
-        
+
         if (sortOrder) {
-          queryParams.set('sortOrder', sortOrder);
+          queryParams.set("sortOrder", sortOrder);
         }
-        
+
         if (minPrice) {
-          queryParams.set('minPrice', minPrice);
+          queryParams.set("minPrice", minPrice);
         }
-        
+
         if (maxPrice) {
-          queryParams.set('maxPrice', maxPrice);
+          queryParams.set("maxPrice", maxPrice);
         }
-        
+
         if (search) {
-          queryParams.set('search', search);
+          queryParams.set("search", search);
         }
-        
+
         // Fetch products
         const response = await fetch(`/api/products?${queryParams.toString()}`);
-        
+
         if (!response.ok) {
-          throw new Error('Failed to fetch products');
+          throw new Error("Failed to fetch products");
         }
-        
+
         const data = await response.json();
-        
+
         if (data.success) {
           setProducts(data.products);
           setPagination(data.pagination);
         } else {
-          throw new Error(data.error || 'Failed to fetch products');
+          throw new Error(data.error || "Failed to fetch products");
         }
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'An unknown error occurred');
-        console.error('Error fetching products:', err);
+        setError(
+          err instanceof Error ? err.message : "An unknown error occurred"
+        );
+        console.error("Error fetching products:", err);
       } finally {
         setLoading(false);
       }
     };
-    
+
     fetchProducts();
   }, [page, category, sortBy, sortOrder, minPrice, maxPrice, search]);
-  
+
   // Apply filters
   const applyFilters = (filters: {
     category?: string;
@@ -119,11 +121,11 @@ export function ProductGrid() {
     sortBy?: string;
     sortOrder?: string;
   }) => {
-    const params = new URLSearchParams(searchParams);
-    
+    const params = new URLSearchParams(searchParams.toString());
+
     // Reset to page 1 when filters change
-    params.set('page', '1');
-    
+    params.set("page", "1");
+
     // Update filter params
     Object.entries(filters).forEach(([key, value]) => {
       if (value) {
@@ -132,70 +134,70 @@ export function ProductGrid() {
         params.delete(key);
       }
     });
-    
+
     // Update URL with new params
     router.push(`/products?${params.toString()}`);
   };
-  
+
   // Handle search
   const handleSearch = (searchTerm: string) => {
-    const params = new URLSearchParams(searchParams);
-    
+    const params = new URLSearchParams(searchParams.toString());
+
     // Reset to page 1 when search changes
-    params.set('page', '1');
-    
+    params.set("page", "1");
+
     if (searchTerm) {
-      params.set('search', searchTerm);
+      params.set("search", searchTerm);
     } else {
-      params.delete('search');
+      params.delete("search");
     }
-    
+
     router.push(`/products?${params.toString()}`);
   };
-  
+
   // Reset all filters
   const resetFilters = () => {
-    router.push('/products');
+    router.push("/products");
   };
-  
+
   // Generate URL for pagination
-  const paginationBaseUrl = '/products';
+  const paginationBaseUrl = "/products";
   const currentQueryString = Array.from(searchParams.entries())
-    .filter(([key]) => key !== 'page')
+    .filter(([key]) => key !== "page")
     .map(([key, value]) => `${key}=${value}`)
-    .join('&');
-  
-  const paginationUrl = currentQueryString 
-    ? `${paginationBaseUrl}?${currentQueryString}` 
+    .join("&");
+
+  const paginationUrl = currentQueryString
+    ? `${paginationBaseUrl}?${currentQueryString}`
     : paginationBaseUrl;
-  
+
   return (
     <div className="space-y-6">
       <div className="md:flex md:justify-between md:items-center gap-4">
-        <ProductFilter 
-          currentCategory={category} 
+        <ProductFilter
+          currentCategory={category}
           currentMinPrice={minPrice}
           currentMaxPrice={maxPrice}
           onApplyFilters={applyFilters}
         />
         <div className="flex items-center gap-2 mt-4 md:mt-0">
-          <Button 
-            variant="outline" 
-            size="sm" 
+          <Button
+            variant="outline"
+            size="sm"
             onClick={resetFilters}
             disabled={loading}
           >
             <RefreshCw className="h-4 w-4 mr-2" />
             Reset
           </Button>
-          <ProductSort 
+          <ProductSort
             currentSortBy={sortBy}
             currentSortOrder={sortOrder}
             onApplySort={applyFilters}
           />
         </div>
       </div>
-      
+
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {Array.from({ length: 12 }).map((_, index) => (
@@ -224,15 +226,23 @@ export function ProductGrid() {
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {products.map((product) => (
-              <ProductCard key={product._id} product={product} />
+              <ProductCard
+                key={product._id}
+                product={{
+                  ...product,
+                  category:
+                    product.category.charAt(0).toUpperCase() +
+                    product.category.slice(1),
+                }}
+              />
             ))}
           </div>
-          
+
           {pagination.totalPages > 1 && (
             <div className="mt-8">
-              <Pagination 
-                totalPages={pagination.totalPages} 
-                currentPage={pagination.page} 
+              <Pagination
+                totalPages={pagination.totalPages}
+                currentPage={pagination.page}
                 baseUrl={paginationUrl}
               />
             </div>
