@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { verifyToken, getTokenFromAuthHeader } from "./utils/auth";
+import { authenticateUser } from "./utils/auth-middleware";
 
 // Define routes that require authentication
 const protectedRoutes = ["/account", "/checkout"];
@@ -11,9 +11,9 @@ const authRoutes = ["/login", "/signup"];
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Check if user is authenticated
-  const token = getTokenFromAuthHeader(request);
-  const user = token ? verifyToken(token) : null;
+  // Debug logging
+  // Check if user is authenticated (checks both header and cookies)
+  const user = await authenticateUser(request);
   const isAuthenticated = !!user;
 
   // Handle protected routes
@@ -23,6 +23,7 @@ export async function middleware(request: NextRequest) {
       const url = new URL("/login", request.url);
       url.searchParams.set("redirect", pathname);
       return NextResponse.redirect(url);
+    } else {
     }
   }
 

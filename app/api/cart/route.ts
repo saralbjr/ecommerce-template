@@ -101,7 +101,7 @@ export async function PATCH(req: NextRequest) {
   return NextResponse.json({ success: true, cart: populatedCart });
 }
 
-// DELETE /api/cart - Remove item from cart
+// DELETE /api/cart - Remove item from cart or clear entire cart
 export async function DELETE(req: NextRequest) {
   await dbConnect();
   const user = await authenticateUser(req);
@@ -111,13 +111,10 @@ export async function DELETE(req: NextRequest) {
       { status: 401 }
     );
   }
-  const { productId } = await req.json();
-  if (!productId) {
-    return NextResponse.json(
-      { success: false, error: "Invalid input" },
-      { status: 400 }
-    );
-  }
+
+  const body = await req.json();
+  const { productId } = body || {};
+
   const cart = await Cart.findOne({ user: user.userId });
   if (!cart) {
     return NextResponse.json(
@@ -125,9 +122,17 @@ export async function DELETE(req: NextRequest) {
       { status: 404 }
     );
   }
-  cart.items = cart.items.filter(
-    (item: ICartItem) => item.product.toString() !== productId
-  );
+
+  if (productId) {
+    // Remove specific item from cart
+    cart.items = cart.items.filter(
+      (item: ICartItem) => item.product.toString() !== productId
+    );
+  } else {
+    // Clear entire cart
+    cart.items = [];
+  }
+
   await cart.save();
   const populatedCart = await Cart.findById(cart._id).populate("items.product");
   return NextResponse.json({ success: true, cart: populatedCart });

@@ -33,9 +33,8 @@ export const getTokenFromAuthHeader = (request: NextRequest): string | null => {
   return authHeader.split(" ")[1];
 };
 
-export const getTokenFromCookies = async (): Promise<string | null> => {
-  const cookieStore = await cookies();
-  return cookieStore.get("token")?.value || null;
+export const getTokenFromCookies = (request: NextRequest): string | null => {
+  return request.cookies.get("token")?.value || null;
 };
 
 export async function authenticateUser(
@@ -49,7 +48,7 @@ export async function authenticateUser(
   }
 
   // If no token in header, try to get from cookies
-  const cookieToken = await getTokenFromCookies();
+  const cookieToken = getTokenFromCookies(request);
 
   if (cookieToken) {
     return verifyToken(cookieToken);

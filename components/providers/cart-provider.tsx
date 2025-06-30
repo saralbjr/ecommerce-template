@@ -256,8 +256,42 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   };
 
-  const clearCart = () => {
+  const clearCart = async () => {
+    console.log("Starting cart clear process...");
+
+    try {
+      // Clear cart from server
+      const response = await fetch("/api/cart", {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({}), // Empty body to clear entire cart
+      });
+
+      if (response.ok) {
+        console.log("Cart cleared from server successfully");
+      } else {
+        const errorData = await response.json();
+        console.error("Failed to clear cart from server:", errorData);
+      }
+    } catch (error) {
+      console.error("Error clearing cart from server:", error);
+    }
+
+    // Clear local state
     dispatch({ type: "CLEAR_CART" });
+    console.log("Cart cleared from local state");
+
+    // Clear localStorage
+    localStorage.removeItem("cart");
+    localStorage.removeItem("checkout_cart_backup");
+    localStorage.removeItem("checkout_shipping_address");
+    localStorage.removeItem("checkout_notes");
+    console.log("Cart cleared from localStorage");
+
+    console.log("Cart clear process completed");
   };
 
   const getCartItemCount = (): number => {

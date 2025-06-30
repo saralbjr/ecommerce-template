@@ -12,7 +12,7 @@ import {
   DialogClose,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { ShoppingCart, Trash2, Minus, Plus, X } from "lucide-react";
+import { ShoppingCart, Trash2, Minus, Plus } from "lucide-react";
 import { useCart } from "@/components/providers/cart-provider";
 import Image from "next/image";
 import Link from "next/link";
@@ -50,7 +50,7 @@ export function CartModal() {
         <Button variant="outline" size="sm" className="relative">
           <ShoppingCart className="h-4 w-4" />
           {cartItemCount > 0 && (
-            <span className="absolute -top-2 -right-2 flex items-center justify-center h-5 w-5 rounded-full bg-primary text-white text-xs font-bold border-2 border-white shadow">
+            <span className="absolute -top-2 -right-2 flex items-center justify-center h-5 w-5 rounded-full bg-red-600 text-white text-xs font-bold border-2 border-white shadow">
               {cartItemCount}
             </span>
           )}
@@ -183,9 +183,7 @@ export function CartModal() {
           </DialogFooter>
         )}
         <DialogClose asChild>
-          <Button variant="ghost" className="absolute top-2 right-2">
-            {/* <X className="h-5 w-5" /> */}
-          </Button>
+          <Button variant="ghost" className="absolute top-2 right-2" />
         </DialogClose>
       </DialogContent>
     </Dialog>
