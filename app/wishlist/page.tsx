@@ -15,6 +15,7 @@ import {
 import { appToast } from "@/lib/toast-config";
 import Image from "next/image";
 import Link from "next/link";
+import { Tooltip } from "@/components/ui/tooltip";
 
 export default function WishlistPage() {
   const { wishlist, removeFromWishlist, clearWishlist, isLoading } =
@@ -90,14 +91,16 @@ export default function WishlistPage() {
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-4 mb-4">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => router.back()}
-              className="hover:bg-gray-100 dark:hover:bg-gray-800"
-            >
-              <ArrowLeft className="h-5 w-5" />
-            </Button>
+            <Tooltip label="Go Back">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => router.back()}
+                className="hover:bg-gray-100 dark:hover:bg-gray-800"
+              >
+                <ArrowLeft className="h-5 w-5" />
+              </Button>
+            </Tooltip>
             <div>
               <h1 className="text-3xl font-bold flex items-center gap-2">
                 <Heart className="h-8 w-8 text-red-500" />
@@ -115,14 +118,16 @@ export default function WishlistPage() {
               <Badge variant="secondary" className="text-sm">
                 Total Items: {itemCount}
               </Badge>
-              <Button
-                variant="outline"
-                onClick={() => setShowClearModal(true)}
-                className="text-red-500 hover:bg-red-50 dark:hover:bg-red-950"
-              >
-                <Trash2 className="h-4 w-4 mr-2" />
-                Clear All
-              </Button>
+              <Tooltip label="Clear Wishlist">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowClearModal(true)}
+                  className="text-red-500 hover:bg-red-50 dark:hover:bg-red-950"
+                >
+                  <Trash2 className="h-4 w-4 mr-2" />
+                  Clear All
+                </Button>
+              </Tooltip>
             </div>
           )}
         </div>
@@ -203,28 +208,35 @@ export default function WishlistPage() {
                       </p>
 
                       <div className="flex gap-2 pt-2">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          asChild
-                          className="flex-1"
-                        >
-                          <Link href={`/products/${item.product._id}`}>
-                            <Eye className="h-4 w-4 mr-2" />
-                            View
-                          </Link>
-                        </Button>
-                        <Button
-                          size="sm"
-                          onClick={() =>
-                            handleAddToCart(item.product._id, item.product.name)
-                          }
-                          disabled={item.product.stock === 0}
-                          className="flex-1 hover:bg-green-600 transition-colors"
-                        >
-                          <ShoppingCart className="h-4 w-4 mr-2" />
-                          Add to Cart
-                        </Button>
+                        <Tooltip label="View Product">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            asChild
+                            className="flex-1"
+                          >
+                            <Link href={`/products/${item.product._id}`}>
+                              <Eye className="h-4 w-4 mr-2" />
+                              View
+                            </Link>
+                          </Button>
+                        </Tooltip>
+                        <Tooltip label="Add to Cart">
+                          <Button
+                            size="sm"
+                            onClick={() =>
+                              handleAddToCart(
+                                item.product._id,
+                                item.product.name
+                              )
+                            }
+                            disabled={item.product.stock === 0}
+                            className="flex-1 hover:bg-green-600 transition-colors"
+                          >
+                            <ShoppingCart className="h-4 w-4 mr-2" />
+                            Add to Cart
+                          </Button>
+                        </Tooltip>
                       </div>
                     </div>
                   </CardContent>
@@ -234,13 +246,15 @@ export default function WishlistPage() {
 
             {/* Continue Shopping */}
             <div className="text-center pb-8">
-              <Button
-                asChild
-                size="lg"
-                className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90"
-              >
-                <Link href="/products">Continue Shopping</Link>
-              </Button>
+              <Tooltip label="Continue Shopping">
+                <Button
+                  asChild
+                  size="lg"
+                  className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90"
+                >
+                  <Link href="/products">Continue Shopping</Link>
+                </Button>
+              </Tooltip>
             </div>
           </>
         )}

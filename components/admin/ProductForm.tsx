@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
+import { appToast } from "@/lib/toast-config";
 
 // Define the form schema
 const productSchema = z.object({
@@ -123,21 +124,25 @@ export default function ProductForm({
         body: JSON.stringify(data),
       });
 
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.error || "Something went wrong");
+      if (response.ok) {
+        const result = await response.json();
+        toast.success(
+          `Product ${isEditing ? "updated" : "created"} successfully!`
+        );
+        appToast.itemSaved(
+          `Product ${isEditing ? "updated" : "created"} successfully!`
+        );
+        router.push("/admin/products");
+      } else {
+        const error = await response.json();
+        throw new Error(error.message || "Failed to save product");
       }
-
-      toast.success(
-        isEditing
-          ? "Product updated successfully"
-          : "Product created successfully"
-      );
-      router.push("/admin/products");
-      router.refresh();
-    } catch (error: any) {
-      toast.error(error.message || "Failed to save product");
+    } catch (error) {
+      console.error("Error saving product:", error);
+      const errorMessage =
+        error instanceof Error ? error.message : "Failed to save product";
+      toast.error(errorMessage);
+      appToast.error(errorMessage);
     } finally {
       setIsSubmitting(false);
     }
@@ -178,6 +183,7 @@ export default function ProductForm({
       setGalleryInput("");
     } catch (error) {
       toast.error("Please enter a valid URL");
+      appToast.error("Please enter a valid URL");
     }
   };
 
@@ -188,6 +194,18 @@ export default function ProductForm({
       "gallery",
       currentGallery.filter((image) => image !== imageToRemove)
     );
+  };
+
+  const validateImageUrl = (url: string) => {
+    if (!url) return true;
+    try {
+      new URL(url);
+      return true;
+    } catch {
+      toast.error("Please enter a valid URL");
+      appToast.error("Please enter a valid URL");
+      return false;
+    }
   };
 
   return (

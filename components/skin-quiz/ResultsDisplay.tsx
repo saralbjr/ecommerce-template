@@ -19,6 +19,7 @@ import {
 } from "antd";
 import { ShoppingCart, Filter, Save, Share2, Download } from "lucide-react";
 import { toast } from "sonner";
+import { appToast } from "@/lib/toast-config";
 
 const { Title, Paragraph, Text } = Typography;
 const { Option } = Select;
@@ -173,6 +174,28 @@ export default function ResultsDisplay({ analysisId }: ResultsDisplayProps) {
     toast.success("Link copied to clipboard!");
   };
 
+  const addToCart = async (item: RecommendationItem) => {
+    try {
+      toast.success(`Added ${item.product.name} to cart!`);
+      appToast.addToCart(item.product.name);
+    } catch (error) {
+      console.error("Error adding to cart:", error);
+      toast.error("Failed to add item to cart");
+      appToast.error("Failed to add item to cart");
+    }
+  };
+
+  const copyToClipboard = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success("Link copied to clipboard!");
+    } catch (err) {
+      console.error("Failed to copy: ", err);
+      toast.error("Failed to copy link");
+      appToast.error("Failed to copy link");
+    }
+  };
+
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-12">
@@ -308,9 +331,7 @@ export default function ResultsDisplay({ analysisId }: ResultsDisplayProps) {
                   key="add"
                   type="primary"
                   icon={<ShoppingCart className="h-4 w-4 mr-1" />}
-                  onClick={() =>
-                    toast.success(`${item.product.name} added to cart!`)
-                  }
+                  onClick={() => addToCart(item)}
                 >
                   Add to Cart
                 </Button>,

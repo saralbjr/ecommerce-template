@@ -6,9 +6,19 @@ import { Heart } from "lucide-react";
 import { useWishlist } from "@/components/providers/wishlist-provider";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { Tooltip } from "@/components/ui/tooltip";
 
 interface WishlistButtonProps {
   productId: string;
+  product?: {
+    _id: string;
+    name: string;
+    price: number;
+    image: string;
+    description: string;
+    category: string;
+    stock: number;
+  };
   className?: string;
   size?: "sm" | "default" | "lg";
   variant?: "ghost" | "outline" | "default";
@@ -17,6 +27,7 @@ interface WishlistButtonProps {
 
 export function WishlistButton({
   productId,
+  product,
   className,
   size = "default",
   variant = "ghost",
@@ -33,7 +44,7 @@ export function WishlistButton({
       if (inWishlist) {
         await removeFromWishlist(productId);
       } else {
-        await addToWishlist(productId);
+        await addToWishlist(productId, product);
       }
     } catch (error) {
       console.error("Error toggling wishlist:", error);
@@ -56,54 +67,58 @@ export function WishlistButton({
 
   if (showText) {
     return (
-      <Button
-        variant={variant}
-        size={size}
-        onClick={handleToggleWishlist}
-        disabled={isLoading}
-        className={cn(
-          "transition-all duration-300 hover:scale-105",
-          inWishlist
-            ? "text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950"
-            : "hover:text-red-500",
-          className
-        )}
-      >
-        <Heart
+      <Tooltip label={inWishlist ? "Remove from Wishlist" : "Add to Wishlist"}>
+        <Button
+          variant={variant}
+          size={size}
+          onClick={handleToggleWishlist}
+          disabled={isLoading}
           className={cn(
-            iconSizes[size],
-            "mr-2 transition-all duration-300",
-            inWishlist && "fill-red-500"
+            "transition-all duration-300 hover:scale-105",
+            inWishlist
+              ? "text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950"
+              : "hover:text-red-500",
+            className
           )}
-        />
-        {isLoading ? "..." : inWishlist ? "Remove" : "Add to Wishlist"}
-      </Button>
+        >
+          <Heart
+            className={cn(
+              iconSizes[size],
+              "mr-2 transition-all duration-300",
+              inWishlist && "fill-red-500"
+            )}
+          />
+          {isLoading ? "..." : inWishlist ? "Remove" : "Add to Wishlist"}
+        </Button>
+      </Tooltip>
     );
   }
 
   return (
-    <Button
-      variant={variant}
-      size="icon"
-      onClick={handleToggleWishlist}
-      disabled={isLoading}
-      className={cn(
-        sizeClasses[size],
-        "transition-all duration-300 hover:scale-110 group",
-        inWishlist
-          ? "text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950"
-          : "hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950",
-        className
-      )}
-      aria-label={inWishlist ? "Remove from wishlist" : "Add to wishlist"}
-    >
-      <Heart
+    <Tooltip label={inWishlist ? "Remove from Wishlist" : "Add to Wishlist"}>
+      <Button
+        variant={variant}
+        size="icon"
+        onClick={handleToggleWishlist}
+        disabled={isLoading}
         className={cn(
-          iconSizes[size],
-          "transition-all duration-300",
-          inWishlist && "fill-red-500"
+          sizeClasses[size],
+          "transition-all duration-300 hover:scale-110 group",
+          inWishlist
+            ? "text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950"
+            : "hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950",
+          className
         )}
-      />
-    </Button>
+        aria-label={inWishlist ? "Remove from wishlist" : "Add to wishlist"}
+      >
+        <Heart
+          className={cn(
+            iconSizes[size],
+            "transition-all duration-300",
+            inWishlist && "fill-red-500"
+          )}
+        />
+      </Button>
+    </Tooltip>
   );
 }

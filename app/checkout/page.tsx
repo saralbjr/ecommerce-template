@@ -18,6 +18,7 @@ import {
   useStripe,
   useElements,
 } from "@stripe/react-stripe-js";
+import { appToast } from "@/lib/toast-config";
 
 type PaymentMethod = "stripe" | "cod";
 
@@ -67,6 +68,7 @@ function StripeCheckoutForm({
     try {
       if (!stripe || !elements) {
         toast.error("Stripe not loaded");
+        appToast.error("Stripe not loaded");
         return;
       }
 
@@ -100,12 +102,17 @@ function StripeCheckoutForm({
       });
 
       if (error) {
+        console.error("Payment error:", error);
         toast.error(error.message || "Payment failed");
+        appToast.error(error.message || "Payment failed");
         return;
       }
     } catch (error) {
       console.error("Checkout error:", error);
       toast.error(error instanceof Error ? error.message : "Checkout failed");
+      appToast.error(
+        error instanceof Error ? error.message : "Checkout failed"
+      );
     } finally {
       setLoading(false);
     }
@@ -296,11 +303,15 @@ function CODCheckoutForm({
       }
 
       toast.success("Order placed successfully!");
+      appToast.orderPlaced(result.order._id);
       await clearCart();
       router.push(`/order-success?orderId=${result.order._id}`);
     } catch (error) {
-      console.error("Checkout error:", error);
+      console.error("Order creation error:", error);
       toast.error(error instanceof Error ? error.message : "Checkout failed");
+      appToast.error(
+        error instanceof Error ? error.message : "Checkout failed"
+      );
     } finally {
       setLoading(false);
     }
@@ -504,6 +515,9 @@ export default function CheckoutPage() {
         } catch (error) {
           console.error("Failed to create payment intent:", error);
           toast.error("Failed to initialize payment. Please try COD instead.");
+          appToast.error(
+            "Failed to initialize payment. Please try COD instead."
+          );
           setPaymentMethod("cod");
         }
       };

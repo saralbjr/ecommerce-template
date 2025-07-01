@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import AdminDashboardChart from "@/components/admin/AdminDashboardChart";
 import { toast } from "sonner";
+import { appToast } from "@/lib/toast-config";
 
 interface DashboardStats {
   totalUsers: number;
@@ -68,6 +69,7 @@ export default function AdminDashboardPage() {
       } catch (error) {
         console.error("Error fetching dashboard stats:", error);
         toast.error("Failed to load dashboard data");
+        appToast.error("Failed to load dashboard data");
       } finally {
         setIsLoading(false);
       }

@@ -9,7 +9,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { Heart, X, ShoppingCart, Trash2, Eye } from "lucide-react";
+import { Heart, ShoppingCart, Trash2, Eye } from "lucide-react";
 import { useWishlist } from "@/components/providers/wishlist-provider";
 import { useCart } from "@/components/providers/cart-provider";
 import {
@@ -19,6 +19,7 @@ import {
 import { appToast } from "@/lib/toast-config";
 import Image from "next/image";
 import Link from "next/link";
+import { Tooltip } from "@/components/ui/tooltip";
 
 export function WishlistModal() {
   const { wishlist, removeFromWishlist, clearWishlist, isLoading } =
@@ -68,21 +69,24 @@ export function WishlistModal() {
   return (
     <>
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
-        <SheetTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="relative group transition-all duration-300 hover:scale-110"
-            aria-label="Wishlist"
-          >
-            <Heart className="h-5 w-5 transition-all duration-300 group-hover:fill-red-500 group-hover:text-red-500" />
-            {itemCount > 0 && (
-              <span className="absolute -top-2 -right-2 h-5 w-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center animate-pulse">
-                {itemCount}
-              </span>
-            )}
-          </Button>
-        </SheetTrigger>
+        <Tooltip label="Open Wishlist">
+          <SheetTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="relative group transition-all duration-300 hover:scale-110"
+              aria-label="Wishlist"
+            >
+              <Heart className="h-5 w-5 transition-all duration-300 group-hover:fill-red-500 group-hover:text-red-500" />
+              {itemCount > 0 && (
+                <span className="absolute -top-2 -right-2 h-5 w-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center animate-pulse">
+                  {itemCount}
+                </span>
+              )}
+            </Button>
+          </SheetTrigger>
+        </Tooltip>
+
         <SheetContent
           side="right"
           className="w-full sm:max-w-md flex flex-col h-full"
@@ -157,42 +161,48 @@ export function WishlistModal() {
                     </div>
 
                     <div className="flex flex-col gap-2">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() =>
-                          openRemoveModal(item.product._id, item.product.name)
-                        }
-                        className="h-8 w-8 text-red-500 hover:bg-red-50 dark:hover:bg-red-950"
-                        aria-label="Remove from wishlist"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
+                      <Tooltip label="Remove from Wishlist">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() =>
+                            openRemoveModal(item.product._id, item.product.name)
+                          }
+                          className="h-8 w-8 text-red-500 hover:bg-red-50 dark:hover:bg-red-950"
+                          aria-label="Remove from wishlist"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </Tooltip>
 
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        asChild
-                        className="h-8 w-8 text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-950"
-                        aria-label="View product"
-                      >
-                        <Link href={`/products/${item.product._id}`}>
-                          <Eye className="h-4 w-4" />
-                        </Link>
-                      </Button>
+                      <Tooltip label="View Product">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          asChild
+                          className="h-8 w-8 text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-950"
+                          aria-label="View product"
+                        >
+                          <Link href={`/products/${item.product._id}`}>
+                            <Eye className="h-4 w-4" />
+                          </Link>
+                        </Button>
+                      </Tooltip>
 
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() =>
-                          handleAddToCart(item.product._id, item.product.name)
-                        }
-                        disabled={item.product.stock === 0}
-                        className="h-8 w-8 text-green-500 hover:bg-green-50 dark:hover:bg-green-950 disabled:opacity-50"
-                        aria-label="Add to cart"
-                      >
-                        <ShoppingCart className="h-4 w-4" />
-                      </Button>
+                      <Tooltip label="Add to Cart">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() =>
+                            handleAddToCart(item.product._id, item.product.name)
+                          }
+                          disabled={item.product.stock === 0}
+                          className="h-8 w-8 text-green-500 hover:bg-green-50 dark:hover:bg-green-950 disabled:opacity-50"
+                          aria-label="Add to cart"
+                        >
+                          <ShoppingCart className="h-4 w-4" />
+                        </Button>
+                      </Tooltip>
                     </div>
                   </div>
                 ))}

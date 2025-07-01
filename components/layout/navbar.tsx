@@ -27,50 +27,14 @@ import {
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { CartModal } from "@/components/cart/cart-drawer";
 import { WishlistModal } from "@/components/wishlist/wishlist-drawer";
+import { useAuth } from "@/components/providers/auth-provider";
 import { cn } from "@/lib/utils";
-
-interface User {
-  _id: string;
-  name: string;
-  email: string;
-}
+import { Tooltip } from "@/components/ui/tooltip";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [user, setUser] = useState<User | null>(null);
+  const { user, logout } = useAuth();
   const pathname = usePathname();
-
-  // Check if user is logged in
-  useEffect(() => {
-    const userJson = localStorage.getItem("user");
-    if (userJson) {
-      try {
-        setUser(JSON.parse(userJson));
-      } catch (error) {
-        console.error("Failed to parse user data", error);
-        localStorage.removeItem("user");
-      }
-    }
-  }, []);
-
-  // Handle logout
-  const handleLogout = async () => {
-    try {
-      await fetch("/api/auth/logout", {
-        method: "POST",
-        credentials: "include",
-      });
-
-      // Clear local storage
-      localStorage.removeItem("user");
-      setUser(null);
-
-      // Redirect to home page
-      window.location.href = "/";
-    } catch (error) {
-      console.error("Logout failed", error);
-    }
-  };
 
   // Handle scroll events to change navbar appearance
   useEffect(() => {
@@ -175,7 +139,9 @@ export function Navbar() {
                     className="relative group transition-all duration-300 hover:scale-110"
                     aria-label="Account"
                   >
-                    <User className="h-5 w-5 transition-all duration-300 group-hover:fill-blue-500 group-hover:text-blue-500" />
+                    <Tooltip label="Account Menu">
+                      <User className="h-5 w-5 transition-all duration-300 group-hover:fill-blue-500 group-hover:text-blue-500" />
+                    </Tooltip>
                     <div className="absolute -top-1 -right-1 h-2 w-2 bg-green-500 rounded-full animate-pulse"></div>
                   </Button>
                 </DropdownMenuTrigger>
@@ -218,7 +184,7 @@ export function Navbar() {
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
-                    onClick={handleLogout}
+                    onClick={logout}
                     className="rounded-lg hover:bg-red-500/10 text-red-600 dark:text-red-400"
                   >
                     <LogOut className="h-4 w-4 mr-2" />
@@ -228,22 +194,26 @@ export function Navbar() {
               </DropdownMenu>
             ) : (
               <div className="flex items-center space-x-2">
-                <Button
-                  variant="ghost"
-                  asChild
-                  className="transition-all duration-300 hover:scale-105 hover:bg-primary/10"
-                >
-                  <Link href="/login" className="flex items-center">
-                    <LogIn className="h-4 w-4 mr-2" />
-                    Login
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl"
-                >
-                  <Link href="/signup">Sign Up</Link>
-                </Button>
+                <Tooltip label="Login">
+                  <Button
+                    variant="ghost"
+                    asChild
+                    className="transition-all duration-300 hover:scale-105 hover:bg-primary/10"
+                  >
+                    <Link href="/login" className="flex items-center">
+                      <LogIn className="h-4 w-4 mr-2" />
+                      Login
+                    </Link>
+                  </Button>
+                </Tooltip>
+                <Tooltip label="Sign Up">
+                  <Button
+                    asChild
+                    className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl"
+                  >
+                    <Link href="/signup">Sign Up</Link>
+                  </Button>
+                </Tooltip>
               </div>
             )}
           </div>
@@ -347,7 +317,7 @@ export function Navbar() {
                         <Button
                           variant="ghost"
                           className="w-full justify-start px-4 py-3 rounded-xl hover:bg-red-500/10 text-red-600 dark:text-red-400 transition-all duration-300"
-                          onClick={handleLogout}
+                          onClick={logout}
                         >
                           <LogOut className="h-5 w-5 mr-3" />
                           Log out
@@ -355,27 +325,31 @@ export function Navbar() {
                       </>
                     ) : (
                       <div className="flex flex-col space-y-3 px-4">
-                        <Button
-                          variant="outline"
-                          asChild
-                          className="w-full rounded-xl transition-all duration-300 hover:scale-105"
-                        >
-                          <Link
-                            href="/login"
-                            className="w-full flex items-center justify-center"
+                        <Tooltip label="Login">
+                          <Button
+                            variant="outline"
+                            asChild
+                            className="w-full rounded-xl transition-all duration-300 hover:scale-105"
                           >
-                            <LogIn className="h-4 w-4 mr-2" />
-                            Login
-                          </Link>
-                        </Button>
-                        <Button
-                          asChild
-                          className="w-full bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl rounded-xl"
-                        >
-                          <Link href="/signup" className="w-full">
-                            Sign Up
-                          </Link>
-                        </Button>
+                            <Link
+                              href="/login"
+                              className="w-full flex items-center justify-center"
+                            >
+                              <LogIn className="h-4 w-4 mr-2" />
+                              Login
+                            </Link>
+                          </Button>
+                        </Tooltip>
+                        <Tooltip label="Sign Up">
+                          <Button
+                            asChild
+                            className="w-full bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl rounded-xl"
+                          >
+                            <Link href="/signup" className="w-full">
+                              Sign Up
+                            </Link>
+                          </Button>
+                        </Tooltip>
                       </div>
                     )}
                   </div>

@@ -17,6 +17,7 @@ import { useCart } from "@/components/providers/cart-provider";
 import { appToast } from "@/lib/toast-config";
 import Image from "next/image";
 import Link from "next/link";
+import { Tooltip } from "@/components/ui/tooltip";
 
 export function CartModal() {
   const [open, setOpen] = useState(false);
@@ -58,21 +59,23 @@ export function CartModal() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="relative group transition-all duration-300 hover:scale-110"
-          aria-label="Shopping Cart"
-        >
-          <ShoppingCart className="h-5 w-5 transition-all duration-300 group-hover:fill-green-500 group-hover:text-green-500" />
-          {cartItemCount > 0 && (
-            <span className="absolute -top-2 -right-2 h-5 w-5 bg-green-500 text-white text-xs rounded-full flex items-center justify-center animate-pulse">
-              {cartItemCount}
-            </span>
-          )}
-        </Button>
-      </DialogTrigger>
+      <Tooltip label="Open Cart">
+        <DialogTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="relative group transition-all duration-300 hover:scale-110"
+            aria-label="Shopping Cart"
+          >
+            <ShoppingCart className="h-5 w-5 transition-all duration-300 group-hover:fill-green-500 group-hover:text-green-500" />
+            {cartItemCount > 0 && (
+              <span className="absolute -top-2 -right-2 h-5 w-5 bg-green-500 text-white text-xs rounded-full flex items-center justify-center animate-pulse">
+                {cartItemCount}
+              </span>
+            )}
+          </Button>
+        </DialogTrigger>
+      </Tooltip>
       <DialogContent className="max-w-lg w-full">
         <DialogHeader>
           <DialogTitle>Shopping Cart</DialogTitle>
@@ -151,18 +154,20 @@ export function CartModal() {
                     <p className="text-sm font-medium">
                       Rs.{(item.price * item.quantity).toFixed(2)}
                     </p>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() =>
-                        handleRemoveItem(item.product._id, item.product.name)
-                      }
-                      disabled={loading}
-                      className="h-6 w-6 p-0 text-red-500 hover:bg-red-50 hover:text-red-600 transition-colors"
-                      title="Remove item"
-                    >
-                      <Trash2 className="h-3 w-3" />
-                    </Button>
+                    <Tooltip label="Remove from Cart">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() =>
+                          handleRemoveItem(item.product._id, item.product.name)
+                        }
+                        disabled={loading}
+                        className="h-6 w-6 p-0 text-red-500 hover:bg-red-50 hover:text-red-600 transition-colors"
+                        title="Remove item"
+                      >
+                        <Trash2 className="h-3 w-3" />
+                      </Button>
+                    </Tooltip>
                   </div>
                 </div>
               ))

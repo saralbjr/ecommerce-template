@@ -9,6 +9,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { toast } from "sonner";
 import { useCart } from "@/components/providers/cart-provider";
+import { appToast } from "@/lib/toast-config";
+import { useRouter } from "next/navigation";
 
 interface OrderItem {
   productId: string;
@@ -51,6 +53,7 @@ export default function OrderSuccessPage() {
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
   const { clearCart } = useCart();
+  const router = useRouter();
 
   useEffect(() => {
     if (orderId) {
@@ -75,6 +78,8 @@ export default function OrderSuccessPage() {
       if (authTestResponse.status === 401) {
         console.error("User not authenticated");
         toast.error("Please log in again to complete your order.");
+        appToast.authError();
+        router.push("/login");
         setLoading(false);
         return;
       }
@@ -99,6 +104,9 @@ export default function OrderSuccessPage() {
         toast.error(
           "Cart or user data not found. Please try again or contact support."
         );
+        appToast.error(
+          "Cart or user data not found. Please try again or contact support."
+        );
         setLoading(false);
         return;
       }
@@ -119,6 +127,9 @@ export default function OrderSuccessPage() {
         toast.error(
           "Shipping address not found. Please try again or contact support."
         );
+        appToast.error(
+          "Shipping address not found. Please try again or contact support."
+        );
         setLoading(false);
         return;
       }
@@ -130,6 +141,8 @@ export default function OrderSuccessPage() {
       if (!cart.items || cart.items.length === 0) {
         console.error("No items in cart");
         toast.error("No items found in cart. Please try again.");
+        appToast.error("No items found in cart. Please try again.");
+        router.push("/products");
         setLoading(false);
         return;
       }
@@ -176,17 +189,21 @@ export default function OrderSuccessPage() {
         body: JSON.stringify(orderData),
       });
 
-      const result = await response.json();
-      console.log("API response:", result);
-
-      if (!response.ok) {
-        console.error("API error response:", result);
-        if (response.status === 401) {
-          toast.error("Authentication failed. Please log in again.");
-        } else {
-          throw new Error(result.error || "Failed to create order");
-        }
+      if (!user) {
+        toast.error("Please log in again to complete your order.");
+        appToast.authError();
+        router.push("/login");
         return;
+      }
+
+      if (response.ok) {
+        const result = await response.json();
+        setOrder(result.order);
+        toast.success("Order created successfully!");
+        appToast.orderPlaced(result.order.orderNumber);
+      } else {
+        toast.error("Failed to create order. Please contact support.");
+        appToast.error("Failed to create order. Please contact support.");
       }
 
       // Clear cart and checkout data
@@ -197,12 +214,10 @@ export default function OrderSuccessPage() {
 
       // Also clear cart from context
       await clearCart();
-
-      setOrder(result.order);
-      toast.success("Order created successfully!");
     } catch (error) {
-      console.error("Failed to create order:", error);
-      toast.error("Failed to create order. Please contact support.");
+      console.error("Error fetching order:", error);
+      toast.error("Failed to fetch order");
+      appToast.error("Failed to fetch order");
     } finally {
       setLoading(false);
     }
@@ -217,10 +232,12 @@ export default function OrderSuccessPage() {
         setOrder(data.order);
       } else {
         toast.error("Failed to fetch order");
+        appToast.error("Failed to fetch order");
       }
     } catch (error) {
-      console.error("Failed to fetch order:", error);
+      console.error("Error fetching order:", error);
       toast.error("Failed to fetch order");
+      appToast.error("Failed to fetch order");
     } finally {
       setLoading(false);
     }
@@ -235,6 +252,7 @@ export default function OrderSuccessPage() {
     } catch (error) {
       console.error("Failed to open invoice:", error);
       toast.error("Failed to open invoice");
+      appToast.error("Failed to open invoice");
     }
   };
 

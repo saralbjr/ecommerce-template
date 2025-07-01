@@ -13,7 +13,7 @@ export default function SignupPage() {
         <div className="mb-8 text-center">
           <h1 className="text-3xl font-bold">Create an account</h1>
           <p className="text-muted-foreground mt-2">
-            Sign up to start shopping with ShopNest
+            Sign up to start shopping with Caress&Flawless
           </p>
         </div>
 

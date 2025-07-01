@@ -20,6 +20,9 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 
+import { appToast } from "@/lib/toast-config";
+import { useAuth } from "@/components/providers/auth-provider";
+
 // Form validation schemas
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
@@ -44,6 +47,7 @@ export function AuthForm({ mode }: AuthFormProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirect = searchParams.get("redirect") || "/";
+  const { login } = useAuth();
 
   // Select the appropriate schema based on mode
   const schema = mode === "login" ? loginSchema : signupSchema;
@@ -79,7 +83,7 @@ export function AuthForm({ mode }: AuthFormProps) {
 
       if (!response.ok) {
         // Show error notification
-        toast.error(
+        appToast.error(
           result.error ||
             `Failed to ${
               mode === "login" ? "log in" : "sign up"
@@ -88,9 +92,9 @@ export function AuthForm({ mode }: AuthFormProps) {
         return;
       }
 
-      // Store user data in localStorage
+      // Store user data using AuthProvider
       if (result.user) {
-        localStorage.setItem("user", JSON.stringify(result.user));
+        login(result.user);
         // If admin or superadmin, redirect to admin panel
         if (
           mode === "login" &&
@@ -103,18 +107,18 @@ export function AuthForm({ mode }: AuthFormProps) {
       }
 
       // Show success notification
-      toast.success(
-        mode === "login"
-          ? "Logged in successfully!"
-          : "Account created successfully!"
-      );
+      if (mode === "login") {
+        appToast.loginSuccess();
+      } else {
+        appToast.registrationSuccess();
+      }
 
       // Redirect to the specified redirect URL or home page
       router.push(redirect);
       router.refresh();
     } catch (error) {
       console.error(`${mode} error:`, error);
-      toast.error(`An error occurred. Please try again later.`);
+      appToast.error(`An error occurred. Please try again later.`);
     } finally {
       setIsLoading(false);
     }

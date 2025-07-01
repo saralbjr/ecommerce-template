@@ -10,6 +10,8 @@ import { useCart } from "@/components/providers/cart-provider";
 import { WishlistButton } from "@/components/wishlist/wishlist-button";
 import { useState } from "react";
 import { appToast } from "@/lib/toast-config";
+import { Tooltip } from "@/components/ui/tooltip";
+import { useWishlist } from "@/components/providers/wishlist-provider";
 
 interface ProductCardProps {
   product: {
@@ -18,11 +20,14 @@ interface ProductCardProps {
     price: number;
     image: string;
     category: string;
+    description: string;
+    stock: number;
   };
 }
 
 export function ProductCard({ product }: ProductCardProps) {
   const { addToCart } = useCart();
+  const { isInWishlist } = useWishlist();
   const [loading, setLoading] = useState(false);
 
   const handleAddToCart = async (e: React.MouseEvent) => {
@@ -30,7 +35,7 @@ export function ProductCard({ product }: ProductCardProps) {
     e.stopPropagation();
     setLoading(true);
     try {
-      await addToCart(product._id, 1);
+      await addToCart(product._id, 1, product);
       appToast.addToCart(product.name);
     } catch (err) {
       appToast.error("Failed to add item to cart. Please try again.");
@@ -54,21 +59,29 @@ export function ProductCard({ product }: ProductCardProps) {
           </Badge>
         </div>
         <div className="absolute top-2 right-2">
-          <WishlistButton
-            productId={product._id}
-            size="sm"
-            variant="ghost"
-            className="bg-white/90 hover:bg-white text-gray-600 hover:text-red-500"
-          />
+          <Tooltip
+            label={
+              product.stock === 0
+                ? "Out of Stock"
+                : isInWishlist(product._id)
+                ? "Remove from Wishlist"
+                : "Add to Wishlist"
+            }
+          >
+            <WishlistButton
+              productId={product._id}
+              product={product}
+              size="sm"
+              variant="ghost"
+              className="bg-white/90 hover:bg-white text-gray-600 hover:text-red-500"
+            />
+          </Tooltip>
         </div>
       </div>
       <CardContent className="p-4">
         <h3 className="font-medium text-lg line-clamp-1" title={product.name}>
           {product.name}
         </h3>
-        <p className="text-primary font-semibold mt-1">
-          Rs.{product.price.toFixed(2)}
-        </p>
       </CardContent>
       <CardFooter className="p-4 pt-0">
         <div className="flex justify-between items-center w-full">
@@ -76,18 +89,22 @@ export function ProductCard({ product }: ProductCardProps) {
             Rs.{product.price.toFixed(2)}
           </p>
           <div className="flex gap-2">
-            <Button
-              size="sm"
-              onClick={handleAddToCart}
-              disabled={loading}
-              className="flex items-center gap-1 hover:bg-green-600 transition-colors"
-            >
-              <ShoppingCart className="h-4 w-4" />
-              {loading ? "Adding..." : "Add"}
-            </Button>
-            <Button asChild size="sm" variant="outline">
-              <Link href={`/products/${product._id}`}>View</Link>
-            </Button>
+            <Tooltip label="Add to Cart">
+              <Button
+                size="sm"
+                onClick={handleAddToCart}
+                disabled={loading}
+                className="flex items-center gap-1 hover:bg-green-600 transition-colors"
+              >
+                <ShoppingCart className="h-4 w-4" />
+                {loading ? "Adding..." : "Add"}
+              </Button>
+            </Tooltip>
+            <Tooltip label="View Product">
+              <Button asChild size="sm" variant="outline">
+                <Link href={`/products/${product._id}`}>View</Link>
+              </Button>
+            </Tooltip>
           </div>
         </div>
       </CardFooter>
