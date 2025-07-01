@@ -188,7 +188,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         <div className="text-center text-sm">
           {mode === "login" ? (
             <p>
-              Don&apos&t have an account?{" "}
+              Don&apos;t have an account?{" "}
               <Link href="/signup" className="text-primary hover:underline">
                 Sign up
               </Link>

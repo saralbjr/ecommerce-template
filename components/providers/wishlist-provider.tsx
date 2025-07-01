@@ -193,9 +193,11 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
     try {
       if (user) {
         // User is authenticated, remove from server
-        const response = await fetch(`/api/wishlist/${productId}`, {
+        const response = await fetch("/api/wishlist", {
           method: "DELETE",
           credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ productId }),
         });
 
         if (response.ok) {

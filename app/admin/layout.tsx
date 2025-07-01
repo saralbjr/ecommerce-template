@@ -43,10 +43,16 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
 
   // Check if user is logged in and has admin access
   useEffect(() => {
+    // Don't run auth check on the admin login page itself
+    if (pathname === "/admin/login") {
+      setIsLoading(false);
+      return;
+    }
+
     const userJson = localStorage.getItem("user");
 
     if (!userJson) {
-      router.push("/login?redirect=/admin");
+      router.push("/admin/login");
       return;
     }
 
@@ -54,7 +60,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       const userData = JSON.parse(userJson) as User;
 
       if (userData.role !== "admin" && userData.role !== "superadmin") {
-        router.push("/");
+        router.push("/admin/login");
         return;
       }
 
@@ -62,11 +68,11 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     } catch (error) {
       console.error("Failed to parse user data", error);
       localStorage.removeItem("user");
-      router.push("/login?redirect=/admin");
+      router.push("/admin/login");
     } finally {
       setIsLoading(false);
     }
-  }, [router]);
+  }, [router, pathname]);
 
   // Handle logout
   const handleLogout = async () => {

@@ -491,12 +491,20 @@ export default function OrdersPage() {
                         </TableCell>
                         <TableCell>
                           <div>
-                            <div className="font-medium">
-                              {order.userId.name}
-                            </div>
-                            <div className="text-sm text-muted-foreground">
-                              {order.userId.email}
-                            </div>
+                            {order.userId ? (
+                              <>
+                                <div className="font-medium">
+                                  {order.userId.name}
+                                </div>
+                                <div className="text-sm text-muted-foreground">
+                                  {order.userId.email}
+                                </div>
+                              </>
+                            ) : (
+                              <div className="text-muted-foreground italic">
+                                Guest Checkout
+                              </div>
+                            )}
                           </div>
                         </TableCell>
                         <TableCell>
@@ -505,7 +513,7 @@ export default function OrdersPage() {
                             {order.items.length !== 1 && "s"}
                           </div>
                         </TableCell>
-                        <TableCell>${order.total.toFixed(2)}</TableCell>
+                        <TableCell>Rs.{order.total.toFixed(2)}</TableCell>
                         <TableCell>
                           <div className="space-y-2">
                             {renderStatusBadge(order.orderStatus)}

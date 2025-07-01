@@ -331,9 +331,11 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
 
       if (user) {
         // User is authenticated, remove from server
-        const response = await fetch(`/api/cart/${productId}`, {
+        const response = await fetch("/api/cart", {
           method: "DELETE",
           credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ productId }),
         });
 
         if (response.ok) {
