@@ -204,7 +204,9 @@ export function CartModal() {
                 <Link href="/products">Continue Shopping</Link>
               </Button>
               <Button className="flex-1" asChild>
-                <Link href="/checkout">Checkout</Link>
+                <Link href="/checkout" onClick={() => setOpen(false)}>
+                  Checkout
+                </Link>
               </Button>
             </div>
           </DialogFooter>

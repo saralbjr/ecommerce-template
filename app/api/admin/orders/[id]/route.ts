@@ -6,10 +6,13 @@ import { logOrderAction } from "@/utils/audit-logger";
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     await dbConnect();
+
+    // Await params before using
+    const { id } = await params;
 
     // Authenticate user
     const user = await authenticateUser(req);
@@ -35,7 +38,7 @@ export async function GET(
     }
 
     // Find order by ID
-    const order = await Order.findById(params.id)
+    const order = await Order.findById(id)
       .populate("userId", "name email")
       .populate("items.productId", "name image sku");
 
@@ -53,7 +56,7 @@ export async function GET(
     await logOrderAction(
       user,
       "other",
-      params.id,
+      id,
       `Retrieved order details for: ${order.orderNumber}`,
       req
     );
@@ -76,10 +79,13 @@ export async function GET(
 
 export async function PUT(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     await dbConnect();
+
+    // Await params before using
+    const { id } = await params;
 
     // Authenticate user
     const user = await authenticateUser(req);
@@ -105,7 +111,7 @@ export async function PUT(
     }
 
     // Find order by ID
-    const order = await Order.findById(params.id);
+    const order = await Order.findById(id);
 
     if (!order) {
       return NextResponse.json(
@@ -154,7 +160,7 @@ export async function PUT(
     await order.save();
 
     // Populate the updated order
-    const updatedOrder = await Order.findById(params.id)
+    const updatedOrder = await Order.findById(id)
       .populate("userId", "name email")
       .populate("items.productId", "name image sku");
 
@@ -162,7 +168,7 @@ export async function PUT(
     await logOrderAction(
       user,
       "update",
-      params.id,
+      id,
       `Updated order: ${order.orderNumber}. Changes: ${changes.join(", ")}`,
       req
     );
@@ -185,10 +191,13 @@ export async function PUT(
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     await dbConnect();
+
+    // Await params before using
+    const { id } = await params;
 
     // Authenticate user
     const user = await authenticateUser(req);
@@ -214,7 +223,7 @@ export async function DELETE(
     }
 
     // Find order by ID
-    const order = await Order.findById(params.id);
+    const order = await Order.findById(id);
 
     if (!order) {
       return NextResponse.json(
@@ -229,19 +238,18 @@ export async function DELETE(
     // Store order info for logging
     const orderInfo = {
       orderNumber: order.orderNumber,
-      status: order.orderStatus,
-      totalAmount: order.total,
+      userId: order.userId,
     };
 
     // Delete order
-    await Order.findByIdAndDelete(params.id);
+    await Order.findByIdAndDelete(id);
 
     // Log the action
     await logOrderAction(
       user,
       "delete",
-      params.id,
-      `Deleted order: ${orderInfo.orderNumber} (Status: ${orderInfo.status}, Amount: $${orderInfo.totalAmount})`,
+      id,
+      `Deleted order: ${orderInfo.orderNumber}`,
       req
     );
 

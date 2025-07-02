@@ -8,6 +8,7 @@ import { CartProvider } from "@/components/providers/cart-provider";
 import { WishlistProvider } from "@/components/providers/wishlist-provider";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { AdminLayoutWrapper } from "@/components/layout/admin-layout-wrapper";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -27,11 +28,7 @@ export default function RootLayout({
         <AuthProvider>
           <CartProvider>
             <WishlistProvider>
-              <div className="flex flex-col min-h-screen">
-                <Navbar />
-                <main className="flex-grow pt-16">{children}</main>
-                <Footer />
-              </div>
+              <AdminLayoutWrapper>{children}</AdminLayoutWrapper>
               <Toaster />
             </WishlistProvider>
           </CartProvider>
