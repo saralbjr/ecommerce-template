@@ -194,26 +194,22 @@ export function Navbar() {
               </DropdownMenu>
             ) : (
               <div className="flex items-center space-x-2">
-                <Tooltip label="Login">
-                  <Button
-                    variant="ghost"
-                    asChild
-                    className="transition-all duration-300 hover:scale-105 hover:bg-primary/10"
-                  >
-                    <Link href="/login" className="flex items-center">
-                      <LogIn className="h-4 w-4 mr-2" />
-                      Login
-                    </Link>
-                  </Button>
-                </Tooltip>
-                <Tooltip label="Sign Up">
-                  <Button
-                    asChild
-                    className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl"
-                  >
-                    <Link href="/signup">Sign Up</Link>
-                  </Button>
-                </Tooltip>
+                <Button
+                  variant="ghost"
+                  asChild
+                  className="transition-all duration-300 hover:scale-105 hover:bg-primary/10"
+                >
+                  <Link href="/login" className="flex items-center">
+                    <LogIn className="h-4 w-4 mr-2" />
+                    Login
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl"
+                >
+                  <Link href="/signup">Sign Up</Link>
+                </Button>
               </div>
             )}
           </div>

@@ -3,6 +3,7 @@ import dbConnect from "@/lib/db";
 import Order from "@/models/Order";
 import { authenticateUser } from "@/utils/auth";
 import { z } from "zod";
+import Product from "@/models/Product";
 
 const orderSchema = z.object({
   items: z.array(
@@ -69,6 +70,30 @@ export async function POST(req: NextRequest) {
 
     const orderData = validation.data;
     console.log("Orders API: Validated order data:", orderData);
+
+    // Check stock for all products before creating the order
+    for (const item of orderData.items) {
+      const product = await Product.findById(item.productId);
+      if (!product) {
+        return NextResponse.json(
+          { error: `Product not found: ${item.name}` },
+          { status: 400 }
+        );
+      }
+      if (product.stock < item.quantity) {
+        return NextResponse.json(
+          { error: `Insufficient stock for product: ${product.name}` },
+          { status: 400 }
+        );
+      }
+    }
+
+    // Decrement stock for all products
+    for (const item of orderData.items) {
+      const product = await Product.findById(item.productId);
+      product.stock -= item.quantity;
+      await product.save();
+    }
 
     // Generate order number with better error handling
     let orderNumber;
