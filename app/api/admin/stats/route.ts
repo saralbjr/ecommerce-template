@@ -34,9 +34,6 @@ export async function GET(req: NextRequest) {
 
     // Get date ranges for analytics
     const now = new Date();
-    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-    const startOfYear = new Date(now.getFullYear(), 0, 1);
-    const last30Days = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
 
     // Basic counts
     const [totalUsers, totalProducts, totalOrders] = await Promise.all([

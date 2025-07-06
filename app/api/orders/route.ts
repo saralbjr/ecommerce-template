@@ -35,9 +35,7 @@ const orderSchema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
-    console.log("Orders API: Starting order creation...");
     await dbConnect();
-
     // Authenticate user
     const user = await authenticateUser(req);
     console.log(
@@ -170,7 +168,6 @@ export async function POST(req: NextRequest) {
 export async function GET(req: NextRequest) {
   try {
     await dbConnect();
-
     // Authenticate user
     const user = await authenticateUser(req);
     if (!user) {
