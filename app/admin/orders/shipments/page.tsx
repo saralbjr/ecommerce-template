@@ -102,7 +102,7 @@ export default function ShipmentsPage() {
     try {
       const params = new URLSearchParams();
       params.append("limit", "50");
-      
+
       if (searchQuery) {
         params.append("search", searchQuery);
       }
@@ -115,10 +115,10 @@ export default function ShipmentsPage() {
       }
 
       // Filter orders that are processing, shipped, or delivered
-      const shippableOrders = data.orders.filter((order: Order) => 
+      const shippableOrders = data.orders.filter((order: Order) =>
         ["processing", "shipped", "delivered"].includes(order.status)
       );
-      
+
       setOrders(shippableOrders);
     } catch (error) {
       console.error("Error fetching orders:", error);
@@ -145,7 +145,7 @@ export default function ShipmentsPage() {
         carrier: order.shipment.carrier,
         trackingNumber: order.shipment.trackingNumber,
         trackingUrl: order.shipment.trackingUrl || "",
-        estimatedDelivery: order.shipment.estimatedDelivery 
+        estimatedDelivery: order.shipment.estimatedDelivery
           ? format(new Date(order.shipment.estimatedDelivery), "yyyy-MM-dd")
           : "",
       });
@@ -178,7 +178,7 @@ export default function ShipmentsPage() {
           trackingNumber: shipmentForm.trackingNumber,
           trackingUrl: shipmentForm.trackingUrl || undefined,
           shippedAt: new Date().toISOString(),
-          estimatedDelivery: shipmentForm.estimatedDelivery 
+          estimatedDelivery: shipmentForm.estimatedDelivery
             ? new Date(shipmentForm.estimatedDelivery).toISOString()
             : undefined,
         },
@@ -212,12 +212,17 @@ export default function ShipmentsPage() {
   // Render status badge
   const renderStatusBadge = (status: string) => {
     const statusConfig = {
-      processing: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300",
-      shipped: "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300",
-      delivered: "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300",
+      processing:
+        "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300",
+      shipped:
+        "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300",
+      delivered:
+        "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300",
     };
 
-    const className = statusConfig[status as keyof typeof statusConfig] || statusConfig.processing;
+    const className =
+      statusConfig[status as keyof typeof statusConfig] ||
+      statusConfig.processing;
 
     return (
       <Badge className={className} variant="outline">
@@ -230,13 +235,15 @@ export default function ShipmentsPage() {
     <div className="space-y-8">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Shipment Management</h1>
+          <h1 className="text-3xl font-bold tracking-tight">
+            Shipment Management
+          </h1>
           <p className="text-muted-foreground">
             Manage shipping information for orders.
           </p>
         </div>
       </div>
-      
+
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -302,18 +309,26 @@ export default function ShipmentsPage() {
                 ) : (
                   orders.map((order) => (
                     <TableRow key={order._id}>
-                      <TableCell className="font-medium">{order.orderNumber}</TableCell>
+                      <TableCell className="font-medium">
+                        {order.orderNumber}
+                      </TableCell>
                       <TableCell>
                         <div>
                           <p className="font-medium">{order.user.name}</p>
-                          <p className="text-sm text-muted-foreground">{order.user.email}</p>
+                          <p className="text-sm text-muted-foreground">
+                            {order.user.email}
+                          </p>
                         </div>
                       </TableCell>
                       <TableCell>
                         <div>
-                          <p className="font-medium">{order.shippingAddress.fullName}</p>
+                          <p className="font-medium">
+                            {order.shippingAddress.fullName}
+                          </p>
                           <p className="text-sm text-muted-foreground">
-                            {order.shippingAddress.city}, {order.shippingAddress.state}, {order.shippingAddress.country}
+                            {order.shippingAddress.city},{" "}
+                            {order.shippingAddress.state},{" "}
+                            {order.shippingAddress.country}
                           </p>
                         </div>
                       </TableCell>
@@ -321,7 +336,9 @@ export default function ShipmentsPage() {
                       <TableCell>
                         {order.shipment ? (
                           <div>
-                            <p className="font-medium">{order.shipment.carrier}</p>
+                            <p className="font-medium">
+                              {order.shipment.carrier}
+                            </p>
                             <p className="text-sm text-muted-foreground">
                               {order.shipment.trackingNumber}
                             </p>
@@ -337,7 +354,9 @@ export default function ShipmentsPage() {
                             )}
                           </div>
                         ) : (
-                          <span className="text-muted-foreground">No shipment info</span>
+                          <span className="text-muted-foreground">
+                            No shipment info
+                          </span>
                         )}
                       </TableCell>
                       <TableCell>
@@ -353,7 +372,9 @@ export default function ShipmentsPage() {
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
                             <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                            <DropdownMenuItem onClick={() => openShipmentDialog(order)}>
+                            <DropdownMenuItem
+                              onClick={() => openShipmentDialog(order)}
+                            >
                               {order.shipment ? (
                                 <>
                                   <Edit className="h-4 w-4 mr-2" />
@@ -367,7 +388,9 @@ export default function ShipmentsPage() {
                               )}
                             </DropdownMenuItem>
                             <DropdownMenuItem
-                              onClick={() => router.push(`/admin/orders/${order._id}`)}
+                              onClick={() =>
+                                router.push(`/admin/orders/${order._id}`)
+                              }
                             >
                               <Package className="h-4 w-4 mr-2" />
                               View Order
@@ -389,7 +412,9 @@ export default function ShipmentsPage() {
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
             <DialogTitle>
-              {selectedOrder?.shipment ? "Edit Shipment" : "Add Shipment Information"}
+              {selectedOrder?.shipment
+                ? "Edit Shipment"
+                : "Add Shipment Information"}
             </DialogTitle>
             <DialogDescription>
               {selectedOrder && `Order #${selectedOrder.orderNumber}`}
@@ -403,7 +428,12 @@ export default function ShipmentsPage() {
               <Input
                 id="carrier"
                 value={shipmentForm.carrier}
-                onChange={(e) => setShipmentForm(prev => ({ ...prev, carrier: e.target.value }))}
+                onChange={(e) =>
+                  setShipmentForm((prev) => ({
+                    ...prev,
+                    carrier: e.target.value,
+                  }))
+                }
                 className="col-span-3"
                 placeholder="e.g., FedEx, UPS, DHL"
               />
@@ -415,7 +445,12 @@ export default function ShipmentsPage() {
               <Input
                 id="trackingNumber"
                 value={shipmentForm.trackingNumber}
-                onChange={(e) => setShipmentForm(prev => ({ ...prev, trackingNumber: e.target.value }))}
+                onChange={(e) =>
+                  setShipmentForm((prev) => ({
+                    ...prev,
+                    trackingNumber: e.target.value,
+                  }))
+                }
                 className="col-span-3"
                 placeholder="Tracking number"
               />
@@ -427,7 +462,12 @@ export default function ShipmentsPage() {
               <Input
                 id="trackingUrl"
                 value={shipmentForm.trackingUrl}
-                onChange={(e) => setShipmentForm(prev => ({ ...prev, trackingUrl: e.target.value }))}
+                onChange={(e) =>
+                  setShipmentForm((prev) => ({
+                    ...prev,
+                    trackingUrl: e.target.value,
+                  }))
+                }
                 className="col-span-3"
                 placeholder="https://..."
               />
@@ -440,7 +480,12 @@ export default function ShipmentsPage() {
                 id="estimatedDelivery"
                 type="date"
                 value={shipmentForm.estimatedDelivery}
-                onChange={(e) => setShipmentForm(prev => ({ ...prev, estimatedDelivery: e.target.value }))}
+                onChange={(e) =>
+                  setShipmentForm((prev) => ({
+                    ...prev,
+                    estimatedDelivery: e.target.value,
+                  }))
+                }
                 className="col-span-3"
               />
             </div>

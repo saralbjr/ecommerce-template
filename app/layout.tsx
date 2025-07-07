@@ -24,6 +24,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <link rel="icon" href="/skincare.png" />
       <body className={inter.className}>
         <AuthProvider>
           <CartProvider>

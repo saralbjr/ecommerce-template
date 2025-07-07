@@ -19,6 +19,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 
 import { appToast } from "@/lib/toast-config";
 import { useAuth } from "@/components/providers/auth-provider";
@@ -167,11 +168,7 @@ export function AuthForm({ mode }: AuthFormProps) {
             <FormItem>
               <FormLabel>Password</FormLabel>
               <FormControl>
-                <Input
-                  type="password"
-                  placeholder="Enter your password"
-                  {...field}
-                />
+                <PasswordInput placeholder="Enter your password" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>

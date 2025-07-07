@@ -84,7 +84,11 @@ interface Order {
   updatedAt: string;
 }
 
-export default function OrderDetailsPage({ params }: { params: { id: string } }) {
+export default function OrderDetailsPage({
+  params,
+}: {
+  params: { id: string };
+}) {
   const [order, setOrder] = useState<Order | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isUpdating, setIsUpdating] = useState(false);
@@ -150,14 +154,19 @@ export default function OrderDetailsPage({ params }: { params: { id: string } })
   // Render status badge
   const renderStatusBadge = (status: string) => {
     const statusConfig = {
-      pending: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300",
-      processing: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300",
-      shipped: "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300",
-      delivered: "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300",
+      pending:
+        "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300",
+      processing:
+        "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300",
+      shipped:
+        "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300",
+      delivered:
+        "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300",
       cancelled: "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300",
     };
 
-    const className = statusConfig[status as keyof typeof statusConfig] || statusConfig.pending;
+    const className =
+      statusConfig[status as keyof typeof statusConfig] || statusConfig.pending;
 
     return (
       <Badge className={className} variant="outline">
@@ -188,17 +197,14 @@ export default function OrderDetailsPage({ params }: { params: { id: string } })
   return (
     <div className="space-y-8">
       <div className="flex items-center gap-4">
-        <Button
-          variant="outline"
-          size="icon"
-          onClick={() => router.back()}
-        >
+        <Button variant="outline" size="icon" onClick={() => router.back()}>
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <div className="flex-1">
           <h1 className="text-3xl font-bold tracking-tight">Order Details</h1>
           <p className="text-muted-foreground">
-            Order #{order.orderNumber} • Created {format(new Date(order.createdAt), "PPP")}
+            Order #{order.orderNumber} • Created{" "}
+            {format(new Date(order.createdAt), "PPP")}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -220,7 +226,10 @@ export default function OrderDetailsPage({ params }: { params: { id: string } })
             <CardContent>
               <div className="space-y-4">
                 {order.items.map((item, index) => (
-                  <div key={index} className="flex items-center gap-4 p-4 border rounded-lg">
+                  <div
+                    key={index}
+                    className="flex items-center gap-4 p-4 border rounded-lg"
+                  >
                     <img
                       src={item.image}
                       alt={item.name}
@@ -229,14 +238,18 @@ export default function OrderDetailsPage({ params }: { params: { id: string } })
                     <div className="flex-1">
                       <h4 className="font-medium">{item.name}</h4>
                       {item.product.sku && (
-                        <p className="text-sm text-muted-foreground">SKU: {item.product.sku}</p>
+                        <p className="text-sm text-muted-foreground">
+                          SKU: {item.product.sku}
+                        </p>
                       )}
                       <p className="text-sm text-muted-foreground">
                         ${item.price.toFixed(2)} × {item.quantity}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="font-medium">${(item.price * item.quantity).toFixed(2)}</p>
+                      <p className="font-medium">
+                        ${(item.price * item.quantity).toFixed(2)}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -259,8 +272,12 @@ export default function OrderDetailsPage({ params }: { params: { id: string } })
             </CardHeader>
             <CardContent>
               <div className="space-y-2">
-                <p><strong>Name:</strong> {order.user.name}</p>
-                <p><strong>Email:</strong> {order.user.email}</p>
+                <p>
+                  <strong>Name:</strong> {order.user.name}
+                </p>
+                <p>
+                  <strong>Email:</strong> {order.user.email}
+                </p>
               </div>
             </CardContent>
           </Card>
@@ -281,10 +298,13 @@ export default function OrderDetailsPage({ params }: { params: { id: string } })
                   <p>{order.shippingAddress.addressLine2}</p>
                 )}
                 <p>
-                  {order.shippingAddress.city}, {order.shippingAddress.state} {order.shippingAddress.postalCode}
+                  {order.shippingAddress.city}, {order.shippingAddress.state}{" "}
+                  {order.shippingAddress.postalCode}
                 </p>
                 <p>{order.shippingAddress.country}</p>
-                <p><strong>Phone:</strong> {order.shippingAddress.phoneNumber}</p>
+                <p>
+                  <strong>Phone:</strong> {order.shippingAddress.phoneNumber}
+                </p>
               </div>
             </CardContent>
           </Card>
@@ -334,14 +354,27 @@ export default function OrderDetailsPage({ params }: { params: { id: string } })
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
-              <p><strong>Method:</strong> {order.paymentInfo.method}</p>
-              <p><strong>Status:</strong> {order.paymentInfo.status}</p>
-              <p><strong>Amount:</strong> ${order.paymentInfo.amount.toFixed(2)} {order.paymentInfo.currency}</p>
+              <p>
+                <strong>Method:</strong> {order.paymentInfo.method}
+              </p>
+              <p>
+                <strong>Status:</strong> {order.paymentInfo.status}
+              </p>
+              <p>
+                <strong>Amount:</strong> ${order.paymentInfo.amount.toFixed(2)}{" "}
+                {order.paymentInfo.currency}
+              </p>
               {order.paymentInfo.transactionId && (
-                <p><strong>Transaction ID:</strong> {order.paymentInfo.transactionId}</p>
+                <p>
+                  <strong>Transaction ID:</strong>{" "}
+                  {order.paymentInfo.transactionId}
+                </p>
               )}
               {order.paymentInfo.paidAt && (
-                <p><strong>Paid At:</strong> {format(new Date(order.paymentInfo.paidAt), "PPP")}</p>
+                <p>
+                  <strong>Paid At:</strong>{" "}
+                  {format(new Date(order.paymentInfo.paidAt), "PPP")}
+                </p>
               )}
             </CardContent>
           </Card>
@@ -356,8 +389,13 @@ export default function OrderDetailsPage({ params }: { params: { id: string } })
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
-                <p><strong>Carrier:</strong> {order.shipment.carrier}</p>
-                <p><strong>Tracking Number:</strong> {order.shipment.trackingNumber}</p>
+                <p>
+                  <strong>Carrier:</strong> {order.shipment.carrier}
+                </p>
+                <p>
+                  <strong>Tracking Number:</strong>{" "}
+                  {order.shipment.trackingNumber}
+                </p>
                 {order.shipment.trackingUrl && (
                   <p>
                     <strong>Track:</strong>{" "}
@@ -371,7 +409,10 @@ export default function OrderDetailsPage({ params }: { params: { id: string } })
                     </a>
                   </p>
                 )}
-                <p><strong>Shipped At:</strong> {format(new Date(order.shipment.shippedAt), "PPP")}</p>
+                <p>
+                  <strong>Shipped At:</strong>{" "}
+                  {format(new Date(order.shipment.shippedAt), "PPP")}
+                </p>
                 {order.shipment.estimatedDelivery && (
                   <p>
                     <strong>Estimated Delivery:</strong>{" "}

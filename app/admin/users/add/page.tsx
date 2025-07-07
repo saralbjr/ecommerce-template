@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/select";
 import { ArrowLeft, Save, User } from "lucide-react";
 import { toast } from "sonner";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 
 interface FormData {
   name: string;
@@ -155,9 +156,8 @@ export default function AddUserPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="password">Password *</Label>
-                <Input
+                <PasswordInput
                   id="password"
-                  type="password"
                   placeholder="Enter password (min 6 characters)"
                   value={formData.password}
                   onChange={(e) =>
@@ -168,9 +168,8 @@ export default function AddUserPage() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="confirmPassword">Confirm Password *</Label>
-                <Input
+                <PasswordInput
                   id="confirmPassword"
-                  type="password"
                   placeholder="Confirm password"
                   value={formData.confirmPassword}
                   onChange={(e) =>

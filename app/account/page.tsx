@@ -17,6 +17,7 @@ import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import { appToast } from "@/lib/toast-config";
 import { useAuth } from "@/components/providers/auth-provider";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 
 export default function AccountPage() {
   const [isLoading, setIsLoading] = useState(true);
@@ -144,27 +145,24 @@ export default function AccountPage() {
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="current-password">Current Password</Label>
-                <Input
+                <PasswordInput
                   id="current-password"
-                  type="password"
                   placeholder="••••••••"
                   disabled
                 />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="new-password">New Password</Label>
-                <Input
+                <PasswordInput
                   id="new-password"
-                  type="password"
                   placeholder="••••••••"
                   disabled
                 />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="confirm-password">Confirm New Password</Label>
-                <Input
+                <PasswordInput
                   id="confirm-password"
-                  type="password"
                   placeholder="••••••••"
                   disabled
                 />
