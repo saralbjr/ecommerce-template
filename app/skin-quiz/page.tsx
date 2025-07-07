@@ -1,37 +1,53 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { STATIC_SKIN_TAGS } from "@/lib/staticTags";
+import { ProductCard } from "@/components/products/product-card";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface Product {
-  id: number;
+  _id: string;
   name: string;
+  price: number;
+  image: string;
+  category: string;
+  description: string;
+  stock: number;
   tags: string[];
-}
-
-// Placeholder fetch function for products (replace with real API call)
-async function fetchProducts(): Promise<Product[]> {
-  // Replace with: await fetch('/api/products').then(res => res.json())
-  return [
-    { id: 1, name: "HydraBoost Serum", tags: ["Dehydrated Skin", "Dull Skin"] },
-    { id: 2, name: "Clear Pore Cleanser", tags: ["Acne", "Blackheads"] },
-    {
-      id: 3,
-      name: "Brighten Up Cream",
-      tags: ["Dark Spots", "Uneven Skin Tone"],
-    },
-    { id: 4, name: "Soothing Gel", tags: ["Redness", "Itchy Skin"] },
-    { id: 5, name: "Anti-Age Serum", tags: ["Wrinkles", "Fine Lines"] },
-  ];
 }
 
 export default function ProductFinderPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [loading, setLoading] = useState(true);
+  const firstLoad = useRef(true);
 
   useEffect(() => {
-    fetchProducts().then(setProducts);
+    setLoading(true);
+    fetch("/api/products?limit=1000")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success) {
+          setProducts(data.products);
+        } else {
+          setProducts([]);
+        }
+      })
+      .catch(() => setProducts([]))
+      .finally(() => setLoading(false));
   }, []);
+
+  // Show skeleton only when tags change (not on initial mount)
+  useEffect(() => {
+    if (firstLoad.current) {
+      firstLoad.current = false;
+      return;
+    }
+    if (selectedTags.length === 0) return;
+    setLoading(true);
+    const timeout = setTimeout(() => setLoading(false), 500);
+    return () => clearTimeout(timeout);
+  }, [selectedTags]);
 
   const handleTagToggle = (tag: string) => {
     setSelectedTags((prev) =>
@@ -43,7 +59,7 @@ export default function ProductFinderPage() {
   const recommendedProducts = products
     .map((product) => ({
       ...product,
-      matchCount: product.tags.filter((tag: string) =>
+      matchCount: (product.tags || []).filter((tag: string) =>
         selectedTags.includes(tag)
       ).length,
     }))
@@ -54,9 +70,7 @@ export default function ProductFinderPage() {
     <div className="container mx-auto px-4 py-12">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold mb-4">
-            Product Finder
-          </h1>
+          <h1 className="text-3xl md:text-4xl font-bold mb-4">Glow Guide</h1>
           <p className="text-lg text-muted-foreground">
             Select your skin concerns to get personalized product
             recommendations.
@@ -68,8 +82,8 @@ export default function ProductFinderPage() {
               key={tag}
               className={`px-4 py-2 rounded-full border transition-colors ${
                 selectedTags.includes(tag)
-                  ? "bg-blue-600 text-white border-blue-600"
-                  : "bg-white text-gray-700 border-gray-300"
+                  ? "bg-gradient-to-r from-primary to-purple-600 text-white border-blue-600"
+                  : "bg-white text-gray-700 border-gray-300 hover:bg-gradient-to-r hover:from-primary hover:to-purple-100 hover:text-white"
               }`}
               onClick={() => handleTagToggle(tag)}
               type="button"
@@ -82,25 +96,27 @@ export default function ProductFinderPage() {
           <h2 className="text-xl font-semibold mb-4">Recommended Products</h2>
           {selectedTags.length === 0 ? (
             <p className="text-gray-500">Select tags to see recommendations.</p>
+          ) : loading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <div key={idx} className="space-y-3">
+                  <Skeleton className="aspect-square rounded-lg" />
+                  <Skeleton className="h-6 w-2/3" />
+                  <Skeleton className="h-4 w-1/3" />
+                  <Skeleton className="h-9 w-full rounded-md" />
+                </div>
+              ))}
+            </div>
           ) : recommendedProducts.length === 0 ? (
             <p className="text-gray-500">
               No products match your selected tags.
             </p>
           ) : (
-            <ul className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
               {recommendedProducts.map((product) => (
-                <li
-                  key={product.id}
-                  className="p-4 border rounded-lg flex justify-between items-center"
-                >
-                  <span className="font-medium">{product.name}</span>
-                  <span className="text-sm text-gray-500">
-                    {product.matchCount} match
-                    {product.matchCount > 1 ? "es" : ""}
-                  </span>
-                </li>
+                <ProductCard key={product._id} product={product} />
               ))}
-            </ul>
+            </div>
           )}
         </div>
       </div>
