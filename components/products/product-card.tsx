@@ -36,7 +36,6 @@ export function ProductCard({ product }: ProductCardProps) {
     setLoading(true);
     try {
       await addToCart(product._id, 1, product);
-      appToast.addToCart(product.name);
     } catch (err) {
       appToast.error("Failed to add item to cart. Please try again.");
     } finally {

@@ -61,7 +61,7 @@ interface CartContextType {
   updateCartItem: (productId: string, quantity: number) => Promise<void>;
   removeFromCart: (productId: string) => Promise<void>;
   getCart: () => Promise<void>;
-  clearCart: () => void;
+  clearCart: () => Promise<void>;
   getCartItemCount: () => number;
   getCartTotal: () => number;
 }
@@ -345,20 +345,35 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   };
 
-  const clearCart = () => {
-    if (user) {
-      // User is authenticated, clear server cart
-      fetch("/api/cart", {
-        method: "DELETE",
-        credentials: "include",
-      }).catch((error) => {
-        console.error("Error clearing server cart:", error);
-      });
-    } else {
-      // User not authenticated, clear local cart
+  const clearCart = async () => {
+    try {
+      if (user) {
+        // User is authenticated, clear server cart
+        const response = await fetch("/api/cart", {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify({}), // Send empty body to clear entire cart
+        });
+
+        if (!response.ok) {
+          console.error("Failed to clear server cart");
+        }
+      }
+
+      // Clear local cart regardless of authentication status
       clearLocalCart();
+
+      // Dispatch clear action after both server and local cart are cleared
+      dispatch({ type: "CLEAR_CART" });
+    } catch (error) {
+      console.error("Error clearing cart:", error);
+      // Still clear local cart and dispatch even if server clear fails
+      clearLocalCart();
+      dispatch({ type: "CLEAR_CART" });
     }
-    dispatch({ type: "CLEAR_CART" });
   };
 
   const getCartItemCount = (): number => {
