@@ -63,7 +63,6 @@ export default function AccountPage() {
       if (response.ok) {
         const result = await response.json();
         updateUser(result.user);
-        toast.success("Profile updated successfully!");
         appToast.itemUpdated("Profile");
       } else {
         const error = await response.json();
@@ -73,7 +72,6 @@ export default function AccountPage() {
       console.error("Error updating profile:", error);
       const errorMessage =
         error instanceof Error ? error.message : "Failed to update profile";
-      toast.error(errorMessage);
       appToast.error(errorMessage);
     } finally {
       setSaving(false);

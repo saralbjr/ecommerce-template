@@ -1,7 +1,6 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { toast } from "sonner";
 import { appToast } from "@/lib/toast-config";
 import { useAuth } from "./auth-provider";
 
@@ -136,16 +135,14 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
 
         if (response.ok) {
           setWishlist(data.wishlist);
-          toast.success("Added to wishlist!");
           appToast.addToWishlist(data.wishlist.items[0].product.name);
         } else {
-          toast.error(data.error || "Failed to add to wishlist");
           appToast.error(data.error || "Failed to add to wishlist");
         }
       } else {
         // User not authenticated, add to local wishlist
         if (!product) {
-          toast.error("Product data required for local wishlist");
+          appToast.error("Product data required for local wishlist");
           return;
         }
 
@@ -176,15 +173,13 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
 
           setWishlist(updatedWishlist);
           setLocalWishlist(updatedWishlist);
-          toast.success("Added to wishlist!");
           appToast.addToWishlist(product.name);
         } else {
-          toast.error("Item already in wishlist");
+          appToast.error("Item already in wishlist");
         }
       }
     } catch (error) {
       console.error("Error adding to wishlist:", error);
-      toast.error("Failed to add to wishlist");
       appToast.error("Failed to add to wishlist");
     }
   };
@@ -203,11 +198,9 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
         if (response.ok) {
           const data = await response.json();
           setWishlist(data.wishlist);
-          toast.success("Removed from wishlist!");
           appToast.removeFromWishlist("Product");
         } else {
           const data = await response.json();
-          toast.error(data.error || "Failed to remove from wishlist");
           appToast.error(data.error || "Failed to remove from wishlist");
         }
       } else {
@@ -224,12 +217,10 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
 
         setWishlist(updatedWishlist);
         setLocalWishlist(updatedWishlist);
-        toast.success("Removed from wishlist!");
         appToast.removeFromWishlist("Product");
       }
     } catch (error) {
       console.error("Error removing from wishlist:", error);
-      toast.error("Failed to remove from wishlist");
       appToast.error("Failed to remove from wishlist");
     }
   };
@@ -250,22 +241,18 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
 
         if (response.ok) {
           setWishlist({ items: [] });
-          toast.success("Wishlist cleared!");
           appToast.wishlistCleared();
         } else {
-          toast.error("Failed to clear wishlist");
           appToast.error("Failed to clear wishlist");
         }
       } else {
         // User not authenticated, clear local wishlist
         setWishlist({ items: [] });
         clearLocalWishlist();
-        toast.success("Wishlist cleared!");
         appToast.wishlistCleared();
       }
     } catch (error) {
       console.error("Error clearing wishlist:", error);
-      toast.error("Failed to clear wishlist");
       appToast.error("Failed to clear wishlist");
     }
   };

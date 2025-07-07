@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useReducer, useEffect } from "react";
-import { useToast } from "@/hooks/use-toast";
+import { appToast } from "@/lib/toast-config";
 import { useAuth } from "./auth-provider";
 
 interface CartItem {
@@ -101,7 +101,6 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
     loading: false,
     error: null,
   });
-  const { toast } = useToast();
   const { user } = useAuth();
 
   // Load cart on mount and when user changes
@@ -173,11 +172,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
       !quantity ||
       quantity < 1
     ) {
-      toast({
-        title: "Invalid input",
-        description: "Could not add item to cart. Please try again.",
-        variant: "destructive",
-      });
+      appToast.error("Could not add item to cart. Please try again.");
       return;
     }
 
@@ -199,10 +194,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
           const data = await response.json();
           if (data.success) {
             dispatch({ type: "SET_CART", payload: data.cart });
-            toast({
-              title: "Added to cart",
-              description: "Item has been added to your cart",
-            });
+            appToast.addToCart(product?.name || "Item");
           }
         } else {
           throw new Error("Failed to add item to server cart");
@@ -240,18 +232,11 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
         };
         dispatch({ type: "SET_CART", payload: updatedCart });
         setLocalCart(updatedCart);
-        toast({
-          title: "Added to cart",
-          description: "Item has been added to your cart",
-        });
+        appToast.addToCart(product?.name || "Item");
       }
     } catch (error) {
       console.error("Error adding to cart:", error);
-      toast({
-        title: "Error",
-        description: "Failed to add item to cart",
-        variant: "destructive",
-      });
+      appToast.error("Failed to add item to cart");
     } finally {
       dispatch({ type: "SET_LOADING", payload: false });
     }
@@ -259,11 +244,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const updateCartItem = async (productId: string, quantity: number) => {
     if (!productId || typeof productId !== "string" || quantity < 0) {
-      toast({
-        title: "Invalid input",
-        description: "Could not update cart item. Please try again.",
-        variant: "destructive",
-      });
+      appToast.error("Could not update cart item. Please try again.");
       return;
     }
 
@@ -315,11 +296,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
       }
     } catch (error) {
       console.error("Error updating cart item:", error);
-      toast({
-        title: "Error",
-        description: "Failed to update cart item",
-        variant: "destructive",
-      });
+      appToast.error("Failed to update cart item");
     } finally {
       dispatch({ type: "SET_LOADING", payload: false });
     }
@@ -362,11 +339,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({
       }
     } catch (error) {
       console.error("Error removing from cart:", error);
-      toast({
-        title: "Error",
-        description: "Failed to remove item from cart",
-        variant: "destructive",
-      });
+      appToast.error("Failed to remove item from cart");
     } finally {
       dispatch({ type: "SET_LOADING", payload: false });
     }

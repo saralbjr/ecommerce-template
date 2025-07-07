@@ -7,7 +7,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle, Download, ShoppingBag } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { toast } from "sonner";
 import { useCart } from "@/components/providers/cart-provider";
 import { appToast } from "@/lib/toast-config";
 import { useRouter } from "next/navigation";
@@ -77,7 +76,6 @@ export default function OrderSuccessPage() {
 
       if (authTestResponse.status === 401) {
         console.error("User not authenticated");
-        toast.error("Please log in again to complete your order.");
         appToast.authError();
         router.push("/login");
         setLoading(false);
@@ -101,9 +99,6 @@ export default function OrderSuccessPage() {
 
       if (!cartData || !userData) {
         console.error("Missing cart or user data");
-        toast.error(
-          "Cart or user data not found. Please try again or contact support."
-        );
         appToast.error(
           "Cart or user data not found. Please try again or contact support."
         );
@@ -124,9 +119,6 @@ export default function OrderSuccessPage() {
 
       if (!shippingAddress) {
         console.error("Shipping address not found in localStorage");
-        toast.error(
-          "Shipping address not found. Please try again or contact support."
-        );
         appToast.error(
           "Shipping address not found. Please try again or contact support."
         );
@@ -140,7 +132,6 @@ export default function OrderSuccessPage() {
       // Validate cart items
       if (!cart.items || cart.items.length === 0) {
         console.error("No items in cart");
-        toast.error("No items found in cart. Please try again.");
         appToast.error("No items found in cart. Please try again.");
         router.push("/products");
         setLoading(false);
@@ -190,7 +181,6 @@ export default function OrderSuccessPage() {
       });
 
       if (!user) {
-        toast.error("Please log in again to complete your order.");
         appToast.authError();
         router.push("/login");
         return;
@@ -199,10 +189,8 @@ export default function OrderSuccessPage() {
       if (response.ok) {
         const result = await response.json();
         setOrder(result.order);
-        toast.success("Order created successfully!");
         appToast.orderPlaced(result.order.orderNumber);
       } else {
-        toast.error("Failed to create order. Please contact support.");
         appToast.error("Failed to create order. Please contact support.");
       }
 
@@ -216,7 +204,6 @@ export default function OrderSuccessPage() {
       await clearCart();
     } catch (error) {
       console.error("Error fetching order:", error);
-      toast.error("Failed to fetch order");
       appToast.error("Failed to fetch order");
     } finally {
       setLoading(false);
@@ -231,12 +218,10 @@ export default function OrderSuccessPage() {
       if (response.ok) {
         setOrder(data.order);
       } else {
-        toast.error("Failed to fetch order");
         appToast.error("Failed to fetch order");
       }
     } catch (error) {
       console.error("Error fetching order:", error);
-      toast.error("Failed to fetch order");
       appToast.error("Failed to fetch order");
     } finally {
       setLoading(false);
@@ -251,7 +236,6 @@ export default function OrderSuccessPage() {
       window.open(`/api/orders/${order._id}/invoice`, "_blank");
     } catch (error) {
       console.error("Failed to open invoice:", error);
-      toast.error("Failed to open invoice");
       appToast.error("Failed to open invoice");
     }
   };
