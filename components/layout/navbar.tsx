@@ -59,7 +59,7 @@ export function Navbar() {
     },
     {
       name: "Glow Guide",
-      href: "/skin-quiz",
+      href: "/glow-guide",
       icon: <Sparkles className="h-4 w-4" />,
     },
   ];
