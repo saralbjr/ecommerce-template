@@ -1,0 +1,18 @@
+export const STATIC_SKIN_TAGS = [
+  "Acne",
+  "Dark Spots",
+  "Wrinkles",
+  "Fine Lines",
+  "Dull Skin",
+  "Hyperpigmentation",
+  "Sunburn",
+  "Redness",
+  "Enlarged Pores",
+  "Uneven Skin Tone",
+  "Blackheads",
+  "Whiteheads",
+  "Itchy Skin",
+  "Dehydrated Skin",
+  "Bumpy Texture",
+  "Dark Circles",
+];

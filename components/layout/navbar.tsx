@@ -58,7 +58,7 @@ export function Navbar() {
       icon: <ShoppingBag className="h-4 w-4" />,
     },
     {
-      name: "Skin Quiz",
+      name: "Product Finder",
       href: "/skin-quiz",
       icon: <Sparkles className="h-4 w-4" />,
     },

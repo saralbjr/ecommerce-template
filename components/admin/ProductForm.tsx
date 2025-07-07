@@ -29,6 +29,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { appToast } from "@/lib/toast-config";
+import { STATIC_SKIN_TAGS } from "@/lib/staticTags";
 
 // Define the form schema
 const productSchema = z.object({
@@ -288,42 +289,36 @@ export default function ProductForm({
                 <FormItem>
                   <FormLabel>Tags</FormLabel>
                   <div className="flex flex-wrap gap-2 mb-2">
-                    {field.value?.map((tag) => (
-                      <Badge key={tag} variant="secondary" className="text-xs">
-                        {tag}
+                    {STATIC_SKIN_TAGS.map((tag) => {
+                      const selected = field.value?.includes(tag);
+                      return (
                         <button
+                          key={tag}
                           type="button"
-                          onClick={() => handleRemoveTag(tag)}
-                          className="ml-1 text-muted-foreground hover:text-foreground"
+                          className={`px-3 py-1 rounded-full border text-xs transition-colors ${
+                            selected
+                              ? "bg-blue-600 text-white border-blue-600"
+                              : "bg-white text-gray-700 border-gray-300"
+                          }`}
+                          onClick={() => {
+                            if (selected) {
+                              field.onChange(
+                                (field.value || []).filter(
+                                  (t: string) => t !== tag
+                                )
+                              );
+                            } else {
+                              field.onChange([...(field.value || []), tag]);
+                            }
+                          }}
                         >
-                          <X className="h-3 w-3" />
+                          {tag}
                         </button>
-                      </Badge>
-                    ))}
-                  </div>
-                  <div className="flex gap-2">
-                    <Input
-                      placeholder="Add a tag"
-                      value={tagInput}
-                      onChange={(e) => setTagInput(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") {
-                          e.preventDefault();
-                          handleAddTag();
-                        }
-                      }}
-                    />
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={handleAddTag}
-                    >
-                      <Plus className="h-4 w-4" />
-                    </Button>
+                      );
+                    })}
                   </div>
                   <FormDescription>
-                    Press Enter or click the plus button to add a tag
+                    Select one or more skin concern tags for this product.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>

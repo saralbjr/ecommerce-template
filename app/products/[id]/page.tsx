@@ -3,14 +3,7 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import {
-  ShoppingCart,
-  ArrowLeft,
-  Star,
-  Minus,
-  Plus,
-  Heart,
-} from "lucide-react";
+import { ShoppingCart, ArrowLeft, Minus, Plus, Heart } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { useState, useEffect } from "react";
@@ -140,9 +133,7 @@ export default function ProductPage({ params }: ProductPageProps) {
                 <p className="text-3xl font-bold">
                   Rs.{product.price.toFixed(2)}
                 </p>
-                <div className="flex items-center gap-2">
-                  <Star className="h-5 w-5 text-yellow-400" />
-                </div>
+                <div className="flex items-center gap-2"></div>
               </div>
             </div>
 
@@ -195,23 +186,6 @@ export default function ProductPage({ params }: ProductPageProps) {
                   variant="outline"
                   className="px-6"
                 />
-              </div>
-            </div>
-
-            <div className="border-t border-border pt-6 mt-6">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <h4 className="text-sm font-medium mb-1">Shipping</h4>
-                  <p className="text-sm text-muted-foreground">
-                    Free shipping on orders over Rs.50
-                  </p>
-                </div>
-                <div>
-                  <h4 className="text-sm font-medium mb-1">Returns</h4>
-                  <p className="text-sm text-muted-foreground">
-                    30-day return policy
-                  </p>
-                </div>
               </div>
             </div>
           </div>
