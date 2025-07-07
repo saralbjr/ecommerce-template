@@ -26,26 +26,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
-import {
-  Search,
-  Plus,
-  MoreHorizontal,
-  Edit,
-  Trash2,
-  UserCog,
-  Ban,
-  CheckCircle,
-  Eye,
-} from "lucide-react";
+import { Search, Edit, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
 import { ConfirmationModal } from "@/components/ui/confirmation-modal";
@@ -176,35 +158,6 @@ export default function UsersPage() {
     if (userToDelete) {
       await handleDeleteUser(userToDelete.id);
       setUserToDelete(null);
-    }
-  };
-
-  // Handle user status toggle
-  const handleToggleStatus = async (userId: string, currentStatus: boolean) => {
-    try {
-      const response = await fetch(`/api/admin/users/${userId}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          isActive: !currentStatus,
-        }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || "Failed to update user status");
-      }
-
-      toast.success(
-        `User ${!currentStatus ? "activated" : "deactivated"} successfully`
-      );
-      fetchUsers(); // Refresh the list
-    } catch (error) {
-      console.error("Error updating user status:", error);
-      toast.error("Failed to update user status");
     }
   };
 
@@ -363,15 +316,6 @@ export default function UsersPage() {
                               size="icon"
                               onClick={() =>
                                 router.push(`/admin/users/${user._id}`)
-                              }
-                            >
-                              <Eye className="h-4 w-4" />
-                            </Button>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              onClick={() =>
-                                router.push(`/admin/users/${user._id}/edit`)
                               }
                             >
                               <Edit className="h-4 w-4" />

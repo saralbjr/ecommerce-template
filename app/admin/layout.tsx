@@ -135,10 +135,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     {
       title: "Order Management",
       icon: <Package className="h-5 w-5" />,
-      subitems: [
-        { title: "All Orders", href: "/admin/orders" },
-        { title: "Shipments", href: "/admin/orders/shipments" },
-      ],
+      subitems: [{ title: "All Orders", href: "/admin/orders" }],
     },
     {
       title: "Settings",
