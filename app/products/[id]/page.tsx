@@ -22,6 +22,7 @@ interface Product {
   price: number;
   image: string;
   category: string;
+  stock: number;
 }
 
 export default function ProductPage({ params }: ProductPageProps) {
@@ -44,7 +45,15 @@ export default function ProductPage({ params }: ProductPageProps) {
 
         const data = await res.json();
         if (data.success) {
-          setProduct(data.product);
+          setProduct({
+            _id: data.product._id,
+            name: data.product.name,
+            description: data.product.description,
+            price: data.product.price,
+            image: data.product.image,
+            category: data.product.category,
+            stock: data.product.stock,
+          });
         } else {
           setProduct(null);
         }
@@ -180,12 +189,16 @@ export default function ProductPage({ params }: ProductPageProps) {
                   <ShoppingCart className="h-5 w-5 mr-2" />
                   {cartLoading ? "Adding..." : "Add to Cart"}
                 </Button>
-                <WishlistButton
-                  productId={product._id}
-                  size="lg"
-                  variant="outline"
-                  className="px-6"
-                />
+                {product && (
+                  <div className="flex items-center gap-1 px-2">
+                    {/* <Heart className="h-6 w-6 text-red-500" /> */}
+                    <WishlistButton
+                      productId={product._id}
+                      product={product}
+                      size="sm"
+                    />
+                  </div>
+                )}
               </div>
             </div>
           </div>
