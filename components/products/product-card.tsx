@@ -50,14 +50,25 @@ export function ProductCard({ product }: ProductCardProps) {
           src={product.image}
           alt={product.name}
           fill
-          className="object-cover transition-transform group-hover:scale-105"
+          className={
+            `object-cover transition-transform group-hover:scale-105` +
+            (product.stock === 0 ? " grayscale brightness-90" : "")
+          }
         />
-        <div className="absolute top-2 left-2">
+        <div className="absolute top-2 left-2 z-20">
           <Badge variant="secondary" className="capitalize">
             {product.category}
           </Badge>
         </div>
-        <div className="absolute top-2 right-2">
+        <div className="absolute top-2 right-2 z-20 flex flex-col items-end gap-2">
+          {product.stock === 0 && (
+            <Badge
+              className="bg-red-600 text-white font-semibold"
+              variant="destructive"
+            >
+              Out of Stock
+            </Badge>
+          )}
           <Tooltip
             label={
               product.stock === 0
@@ -76,6 +87,15 @@ export function ProductCard({ product }: ProductCardProps) {
             />
           </Tooltip>
         </div>
+        {product.stock === 0 && (
+          <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+            <div className="bg-white/80 border border-red-200 rounded-lg px-4 py-2 shadow-md">
+              <span className="text-red-700 text-base font-semibold">
+                Out of Stock
+              </span>
+            </div>
+          </div>
+        )}
       </div>
       <CardContent className="p-4">
         <h3 className="font-medium text-lg line-clamp-1" title={product.name}>
@@ -88,22 +108,36 @@ export function ProductCard({ product }: ProductCardProps) {
             Rs.{product.price.toFixed(2)}
           </p>
           <div className="flex gap-2">
-            <Tooltip label="Add to Cart">
+            {product.stock === 0 ? (
               <Button
                 size="sm"
-                onClick={handleAddToCart}
-                disabled={loading}
-                className="flex items-center gap-1 hover:bg-green-600 transition-colors"
+                disabled
+                className="flex items-center gap-1 bg-gray-300 text-gray-500 cursor-not-allowed border-none"
               >
                 <ShoppingCart className="h-4 w-4" />
-                {loading ? "Adding..." : "Add"}
+                Out of Stock
               </Button>
-            </Tooltip>
-            <Tooltip label="View Product">
-              <Button asChild size="sm" variant="outline">
-                <Link href={`/products/${product._id}`}>View</Link>
-              </Button>
-            </Tooltip>
+            ) : (
+              <Tooltip label="Add to Cart">
+                <Button
+                  size="sm"
+                  onClick={handleAddToCart}
+                  disabled={loading}
+                  className="flex items-center gap-1 hover:bg-green-600 transition-colors"
+                >
+                  <ShoppingCart className="h-4 w-4" />
+                  {loading ? "Adding..." : "Add"}
+                </Button>
+              </Tooltip>
+            )}
+            {/* Only show View button if in stock */}
+            {product.stock > 0 && (
+              <Tooltip label="View Product">
+                <Button asChild size="sm" variant="outline">
+                  <Link href={`/products/${product._id}`}>View</Link>
+                </Button>
+              </Tooltip>
+            )}
           </div>
         </div>
       </CardFooter>

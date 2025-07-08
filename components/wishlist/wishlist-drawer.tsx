@@ -180,10 +180,19 @@ export function WishlistModal() {
                           variant="ghost"
                           size="icon"
                           asChild
-                          className="h-8 w-8 text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-950"
+                          className={`h-8 w-8 text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-950${
+                            item.product.stock === 0
+                              ? " opacity-50 cursor-not-allowed"
+                              : ""
+                          }`}
                           aria-label="View product"
+                          disabled={item.product.stock === 0}
                         >
-                          <Link href={`/products/${item.product._id}`}>
+                          <Link
+                            href={`/products/${item.product._id}`}
+                            tabIndex={item.product.stock === 0 ? -1 : 0}
+                            aria-disabled={item.product.stock === 0}
+                          >
                             <Eye className="h-4 w-4" />
                           </Link>
                         </Button>
@@ -197,7 +206,11 @@ export function WishlistModal() {
                             handleAddToCart(item.product._id, item.product.name)
                           }
                           disabled={item.product.stock === 0}
-                          className="h-8 w-8 text-green-500 hover:bg-green-50 dark:hover:bg-green-950 disabled:opacity-50"
+                          className={`h-8 w-8 text-green-500 hover:bg-green-50 dark:hover:bg-green-950${
+                            item.product.stock === 0
+                              ? " opacity-50 cursor-not-allowed"
+                              : ""
+                          }`}
                           aria-label="Add to cart"
                         >
                           <ShoppingCart className="h-4 w-4" />

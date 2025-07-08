@@ -9,6 +9,8 @@ import { ProductSort } from "@/components/products/product-sort";
 import { Button } from "@/components/ui/button";
 import { RefreshCw } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Input } from "@/components/ui/input";
+import { Search } from "lucide-react";
 
 interface Product {
   _id: string;
@@ -48,6 +50,9 @@ export function ProductGrid() {
   const minPrice = searchParams.get("minPrice") || "";
   const maxPrice = searchParams.get("maxPrice") || "";
   const search = searchParams.get("search") || "";
+
+  // Local state for search input
+  const [searchInput, setSearchInput] = useState(search);
 
   // Fetch products based on filters
   useEffect(() => {
@@ -155,6 +160,12 @@ export function ProductGrid() {
     router.push(`/products?${params.toString()}`);
   };
 
+  // Handle search form submit
+  const onSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    handleSearch(searchInput.trim());
+  };
+
   // Reset all filters
   const resetFilters = () => {
     router.push("/products");
@@ -173,6 +184,19 @@ export function ProductGrid() {
 
   return (
     <div className="space-y-6">
+      {/* Search Bar */}
+      <form onSubmit={onSearchSubmit} className="mb-4 flex gap-2 max-w-md">
+        <Input
+          type="text"
+          placeholder="Search products..."
+          value={searchInput}
+          onChange={(e) => setSearchInput(e.target.value)}
+          className="flex-1"
+        />
+        <Button type="submit" variant="default" size="icon" aria-label="Search">
+          <Search className="h-5 w-5" />
+        </Button>
+      </form>
       <div className="md:flex md:justify-between md:items-center gap-4">
         <ProductFilter
           currentCategory={category}

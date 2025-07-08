@@ -15,25 +15,25 @@ import Autoplay from "embla-carousel-autoplay";
 
 const heroImages = [
   // Sunscreen
-  "https://images.pexels.com/photos/461213/pexels-photo-461213.jpeg?w=600&auto=compress",
+  "https://cdn.dermamade.com/wp-content/uploads/2022/12/What-order-to-use-skincare-products-in.jpeg?w=600&",
   // Face serum
-  "https://images.pexels.com/photos/5938601/pexels-photo-5938601.jpeg?w=600&auto=compress",
+  "https://cloud-fc.mmldigital.com/1160/12163009/adbshealth-turmeric-skincare-set-e1657614608128.jpeg?w=600&",
   // Moisturizer
-  "https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?w=600&auto=compress",
+  "https://kao-h.assetsadobe3.com/is/image/content/dam/sites/kaousa/www-curel-com/redesign-2024/curelassets/products/uk/moisture-repair-eye-cream/117104_CUR_JP_Website_Asset_Resize_PDP_Overarching_FINAL_UK_Range_Desktop.jpg?w=600&",
   // Face wash
-  "https://images.pexels.com/photos/853427/pexels-photo-853427.jpeg?w=600&auto=compress",
+  "https://thesybarite.co/img_cache/containers/assets/magazine/kbeauty.jpeg/b45952552e6848cc242a19756206819d.jpeg?w=600&",
   // Toner
-  "https://images.pexels.com/photos/1819347/pexels-photo-1819347.jpeg?w=600&auto=compress",
+  "https://hips.hearstapps.com/hmg-prod/images/malin-66836e35235a2.jpeg?w=600&",
   // Sheet mask
-  "https://images.pexels.com/photos/1667071/pexels-photo-1667071.jpeg?w=600&auto=compress",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSqVg_jSj4Hpp_mfNa-T4zTwDLYxFLMnguuw&s?w=600&",
   // Eye cream
-  "https://images.pexels.com/photos/3738342/pexels-photo-3738342.jpeg?w=600&auto=compress",
+  "https://n.nordstrommedia.com/id/036d3e4f-e83e-45d6-a4c0-89e4baced71c.jpeg?w=600&",
   // Lip balm
-  "https://images.pexels.com/photos/4153142/pexels-photo-4153142.jpeg?w=600&auto=compress",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRHPOng0QAwcII8ZZh6kAIeB5DsZF7340kxw&s?w=600&",
   // Cleanser
-  "https://images.pexels.com/photos/3738341/pexels-photo-3738341.jpeg?w=600&auto=compress",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHlQSZtkaJQRX2k2BGxHhDOIPl09uUUO1_ew&s?w=600&",
   // Face oil
-  "https://images.pexels.com/photos/3373747/pexels-photo-3373747.jpeg?w=600&auto=compress",
+  "https://i.pinimg.com/564x/44/74/b0/4474b03fefae6b1b5145378b5435f06e.jpg?w=600&",
 ];
 
 export function HeroCarousel() {

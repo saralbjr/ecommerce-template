@@ -29,7 +29,6 @@ export default function AdminSettingsPage() {
             <div>
               <span className="font-medium">Theme:</span> Light/Dark
             </div>
-            <Button disabled variant="outline">Edit Settings (Coming Soon)</Button>
           </div>
         </CardContent>
       </Card>
