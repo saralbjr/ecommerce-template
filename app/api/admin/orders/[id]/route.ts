@@ -125,7 +125,14 @@ export async function PUT(
 
     // Parse request body
     const body = await req.json();
-    const { orderStatus, shippingAddress, paymentInfo, shipment, notes } = body;
+    const {
+      orderStatus,
+      paymentStatus,
+      shippingAddress,
+      paymentInfo,
+      shipment,
+      notes,
+    } = body;
 
     // Track changes for logging
     const changes: string[] = [];
@@ -134,6 +141,22 @@ export async function PUT(
     if (orderStatus && orderStatus !== order.orderStatus) {
       changes.push(`Order Status: ${order.orderStatus} → ${orderStatus}`);
       order.orderStatus = orderStatus as OrderStatus;
+
+      // Auto-update payment status for COD orders when delivered
+      if (
+        orderStatus === "delivered" &&
+        order.paymentMethod === "cod" &&
+        order.paymentStatus === "pending"
+      ) {
+        changes.push("Payment Status: pending → paid (COD order delivered)");
+        order.paymentStatus = "paid";
+      }
+    }
+
+    // Manual payment status update
+    if (paymentStatus && paymentStatus !== order.paymentStatus) {
+      changes.push(`Payment Status: ${order.paymentStatus} → ${paymentStatus}`);
+      order.paymentStatus = paymentStatus;
     }
 
     if (shippingAddress) {

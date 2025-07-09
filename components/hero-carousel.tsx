@@ -14,26 +14,19 @@ import {
 import Autoplay from "embla-carousel-autoplay";
 
 const heroImages = [
-  // Sunscreen
-  "https://cdn.dermamade.com/wp-content/uploads/2022/12/What-order-to-use-skincare-products-in.jpeg?w=600&",
-  // Face serum
-  "https://cloud-fc.mmldigital.com/1160/12163009/adbshealth-turmeric-skincare-set-e1657614608128.jpeg?w=600&",
-  // Moisturizer
-  "https://kao-h.assetsadobe3.com/is/image/content/dam/sites/kaousa/www-curel-com/redesign-2024/curelassets/products/uk/moisture-repair-eye-cream/117104_CUR_JP_Website_Asset_Resize_PDP_Overarching_FINAL_UK_Range_Desktop.jpg?w=600&",
-  // Face wash
+  "https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+
+  "https://plus.unsplash.com/premium_photo-1682096423780-41ca1b04af68?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+
+  "https://plus.unsplash.com/premium_photo-1661578344207-c25ecf918f1e?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+
   "https://thesybarite.co/img_cache/containers/assets/magazine/kbeauty.jpeg/b45952552e6848cc242a19756206819d.jpeg?w=600&",
-  // Toner
-  "https://hips.hearstapps.com/hmg-prod/images/malin-66836e35235a2.jpeg?w=600&",
-  // Sheet mask
-  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSqVg_jSj4Hpp_mfNa-T4zTwDLYxFLMnguuw&s?w=600&",
-  // Eye cream
-  "https://n.nordstrommedia.com/id/036d3e4f-e83e-45d6-a4c0-89e4baced71c.jpeg?w=600&",
-  // Lip balm
-  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRHPOng0QAwcII8ZZh6kAIeB5DsZF7340kxw&s?w=600&",
-  // Cleanser
-  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHlQSZtkaJQRX2k2BGxHhDOIPl09uUUO1_ew&s?w=600&",
-  // Face oil
-  "https://i.pinimg.com/564x/44/74/b0/4474b03fefae6b1b5145378b5435f06e.jpg?w=600&",
+
+  "https://plus.unsplash.com/premium_photo-1661578344207-c25ecf918f1e?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+
+  "https://images.unsplash.com/photo-1629732097571-b042b35aa3ed?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+
+  "https://plus.unsplash.com/premium_photo-1733342675493-2464e394a969?q=80&w=869&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
 ];
 
 export function HeroCarousel() {

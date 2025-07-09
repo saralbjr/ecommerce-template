@@ -14,6 +14,7 @@ import {
   CreditCard,
   Package,
   AlertTriangle,
+  RefreshCw,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -55,26 +56,36 @@ export default function AdminDashboardPage() {
   const [isLoading, setIsLoading] = useState(true);
 
   // Fetch dashboard stats from API
-  useEffect(() => {
-    const fetchStats = async () => {
-      try {
-        const response = await fetch("/api/admin/stats");
-        const data = await response.json();
+  const fetchStats = async () => {
+    try {
+      const response = await fetch("/api/admin/stats");
+      const data = await response.json();
 
-        if (!response.ok) {
-          throw new Error(data.error || "Failed to fetch dashboard stats");
-        }
-
-        setStats(data.stats);
-      } catch (error) {
-        console.error("Error fetching dashboard stats:", error);
-        appToast.error("Failed to load dashboard data");
-      } finally {
-        setIsLoading(false);
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to fetch dashboard stats");
       }
-    };
 
+      setStats(data.stats);
+    } catch (error) {
+      console.error("Error fetching dashboard stats:", error);
+      appToast.error("Failed to load dashboard data");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Fetch dashboard stats from API
+  useEffect(() => {
     fetchStats();
+  }, []);
+
+  // Auto-refresh stats every 30 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      fetchStats();
+    }, 30000); // 30 seconds
+
+    return () => clearInterval(interval);
   }, []);
 
   if (isLoading) {
@@ -101,6 +112,24 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="space-y-8">
+      {/* Dashboard Header with Refresh Button */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold">Dashboard</h1>
+          <p className="text-muted-foreground">
+            Overview of your store performance
+          </p>
+        </div>
+        <Button
+          variant="outline"
+          onClick={fetchStats}
+          className="flex items-center gap-2"
+        >
+          <RefreshCw className="h-4 w-4" />
+          Refresh Stats
+        </Button>
+      </div>
+
       {/* Key Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Card>
