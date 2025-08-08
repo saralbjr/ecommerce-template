@@ -58,8 +58,8 @@ export function Navbar() {
       icon: <ShoppingBag className="h-4 w-4" />,
     },
     {
-      name: "Glow Guide",
-      href: "/glow-guide",
+      name: "Skin Analysis",
+      href: "/skin-analysis",
       icon: <Sparkles className="h-4 w-4" />,
     },
   ];
