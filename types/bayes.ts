@@ -86,4 +86,33 @@ export const quizQuestions: Question[] = [
       Often: { "Dry skin": 0.8 },
     },
   },
+  {
+    id: "q9",
+    text: "How does your skin react to new products?",
+    options: [
+      "No reaction",
+      "Slight redness",
+      "Breakouts",
+      "Severe irritation",
+    ],
+    mapping: {
+      "No reaction": { "Normal skin": 0.7 },
+      "Slight redness": { "Sensitive skin": 0.6 },
+      Breakouts: { "Sensitive skin": 0.5, Acne: 0.4 },
+      "Severe irritation": { "Sensitive skin": 0.9 },
+    },
+  },
+  {
+    id: "q10",
+    text: "What's your main skin concern?",
+    options: ["Acne", "Aging", "Dark spots", "Oiliness", "Dryness", "None"],
+    mapping: {
+      Acne: { Acne: 0.8 },
+      Aging: { Wrinkles: 0.8 },
+      "Dark spots": { Hyperpigmentation: 0.8 },
+      Oiliness: { "Oily skin": 0.8 },
+      Dryness: { "Dry skin": 0.8 },
+      None: { "Normal skin": 0.6 },
+    },
+  },
 ];

@@ -22,6 +22,7 @@ interface Product {
 
 export default function ProductFinderPage() {
   const [quizStarted, setQuizStarted] = useState(false);
+  const [showLoadingAnimation, setShowLoadingAnimation] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<{ [questionId: string]: string }>({});
   const [showResults, setShowResults] = useState(false);
@@ -39,6 +40,10 @@ export default function ProductFinderPage() {
       contributingConditions: ConditionScore[];
     }[]
   >([]);
+
+  // Calculate progress
+  const answeredQuestions = Object.keys(answers).length;
+  const progress = (answeredQuestions / quizQuestions.length) * 100;
 
   useEffect(() => {
     if (showResults) {
@@ -63,29 +68,66 @@ export default function ProductFinderPage() {
   }, [showResults, results]);
 
   const handleStart = () => {
-    setQuizStarted(true);
-    setCurrentQuestion(0);
-    setAnswers({});
-    setShowResults(false);
-    setResults([]);
-    setScored([]);
+    setShowLoadingAnimation(true);
+    // Show loading animation for 2.5 seconds
+    setTimeout(() => {
+      setShowLoadingAnimation(false);
+      setQuizStarted(true);
+      setCurrentQuestion(0);
+      setAnswers({});
+      setShowResults(false);
+      setResults([]);
+      setScored([]);
+    }, 2500);
   };
 
   const handleAnswer = (option: string) => {
     const q = quizQuestions[currentQuestion];
     setAnswers((prev) => ({ ...prev, [q.id]: option }));
+
+    // Auto-advance to next question or complete quiz
     if (currentQuestion < quizQuestions.length - 1) {
       setCurrentQuestion((prev) => prev + 1);
     } else {
-      // Quiz complete
+      // Quiz complete - show results
       const inferred = inferSkinConditions({ ...answers, [q.id]: option });
       setResults(inferred);
       setShowResults(true);
     }
   };
 
+  const handlePrevious = () => {
+    if (currentQuestion > 0) {
+      setCurrentQuestion((prev) => prev - 1);
+    }
+  };
+
+  const handleNext = () => {
+    if (currentQuestion < quizQuestions.length - 1) {
+      setCurrentQuestion((prev) => prev + 1);
+    }
+  };
+
+  const handleGoToQuestion = (questionIndex: number) => {
+    // Only allow navigation to answered questions or current question
+    const isAnswered = answers[quizQuestions[questionIndex].id];
+    const isCurrent = questionIndex === currentQuestion;
+    const isAccessible = isAnswered || questionIndex <= currentQuestion;
+
+    if (isAccessible) {
+      setCurrentQuestion(questionIndex);
+    }
+  };
+
+  const handleCompleteQuiz = () => {
+    const inferred = inferSkinConditions(answers);
+    setResults(inferred);
+    setShowResults(true);
+  };
+
   const handleRestart = () => {
     setQuizStarted(false);
+    setShowLoadingAnimation(false);
     setCurrentQuestion(0);
     setAnswers({});
     setShowResults(false);
@@ -111,11 +153,63 @@ export default function ProductFinderPage() {
             using advanced probabilistic reasoning.
           </p>
         </div>
-        {!quizStarted ? (
+
+        {showLoadingAnimation ? (
+          <div className="flex flex-col items-center justify-center min-h-[400px] space-y-8">
+            {/* Animated Logo/Icon */}
+            <div className="relative">
+              <div className="w-24 h-24 bg-gradient-to-r from-primary to-purple-600 rounded-full flex items-center justify-center animate-pulse">
+                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center">
+                  <div className="w-8 h-8 bg-gradient-to-r from-primary to-purple-600 rounded-full animate-bounce"></div>
+                </div>
+              </div>
+              {/* Rotating rings */}
+              <div className="absolute inset-0 w-24 h-24 border-4 border-primary/30 rounded-full animate-spin"></div>
+              <div
+                className="absolute inset-2 w-20 h-20 border-4 border-purple-500/30 rounded-full animate-spin"
+                style={{
+                  animationDirection: "reverse",
+                  animationDuration: "2s",
+                }}
+              ></div>
+            </div>
+
+            {/* Loading Text */}
+            <div className="text-center space-y-2">
+              <h2 className="text-2xl font-bold bg-gradient-to-r from-primary to-purple-600 text-transparent bg-clip-text animate-pulse">
+                Preparing Your Quiz
+              </h2>
+              <p className="text-muted-foreground">
+                Setting up advanced Bayesian analysis...
+              </p>
+            </div>
+
+            {/* Progress Bar */}
+            <div className="w-64 bg-gray-200 rounded-full h-2 dark:bg-gray-700">
+              <div
+                className="bg-gradient-to-r from-primary to-purple-600 h-2 rounded-full animate-pulse"
+                style={{ width: "100%" }}
+              ></div>
+            </div>
+
+            {/* Animated Dots */}
+            <div className="flex space-x-2">
+              <div className="w-3 h-3 bg-primary rounded-full animate-bounce"></div>
+              <div
+                className="w-3 h-3 bg-purple-500 rounded-full animate-bounce"
+                style={{ animationDelay: "0.1s" }}
+              ></div>
+              <div
+                className="w-3 h-3 bg-primary rounded-full animate-bounce"
+                style={{ animationDelay: "0.2s" }}
+              ></div>
+            </div>
+          </div>
+        ) : !quizStarted ? (
           <div className="flex flex-col items-center">
             <Button
               size="lg"
-              className="text-lg px-8 py-4 bg-gradient-to-r from-primary to-purple-600 shadow-lg hover:from-purple-600 hover:to-primary"
+              className="text-lg px-8 py-4 bg-gradient-to-r from-primary to-purple-600 shadow-lg hover:from-purple-600 hover:to-primary transition-all duration-300 transform hover:scale-105"
               onClick={handleStart}
             >
               Start Quiz
@@ -204,30 +298,106 @@ export default function ProductFinderPage() {
             )}
           </section>
         ) : (
-          <Card className="max-w-xl mx-auto bg-white dark:bg-background shadow-2xl">
-            <CardHeader>
-              <CardTitle className="text-xl font-bold bg-gradient-to-r from-primary to-purple-600 text-transparent bg-clip-text">
-                Question {currentQuestion + 1} of {quizQuestions.length}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="mb-6 text-lg text-center font-medium">
-                {quizQuestions[currentQuestion].text}
-              </p>
-              <div className="flex flex-col gap-4">
-                {quizQuestions[currentQuestion].options.map((option) => (
-                  <Button
-                    key={option}
-                    size="lg"
-                    className="rounded-full font-semibold bg-gradient-to-r from-primary to-purple-600 text-white shadow hover:from-purple-600 hover:to-primary transition-all"
-                    onClick={() => handleAnswer(option)}
-                  >
-                    {option}
-                  </Button>
-                ))}
+          <div className="space-y-6">
+            {/* Progress Section */}
+            <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-lg border border-gray-200 dark:border-gray-700">
+              {/* Progress Header */}
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-gradient-to-r from-primary to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                    {currentQuestion + 1}
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                      Question {currentQuestion + 1} of {quizQuestions.length}
+                    </h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                      {answeredQuestions} answered • {Math.round(progress)}%
+                      complete
+                    </p>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="text-2xl font-bold bg-gradient-to-r from-primary to-purple-600 text-transparent bg-clip-text">
+                    {Math.round(progress)}%
+                  </div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400">
+                    Progress
+                  </div>
+                </div>
               </div>
-            </CardContent>
-          </Card>
+
+              {/* Progress Steps */}
+              <div className="grid grid-cols-10 gap-1">
+                {Array.from({ length: quizQuestions.length }, (_, i) => {
+                  const isAnswered = answers[quizQuestions[i].id];
+                  const isCurrent = i === currentQuestion;
+                  const isClickable = isAnswered || i <= currentQuestion;
+
+                  return (
+                    <button
+                      key={i}
+                      onClick={() => isClickable && handleGoToQuestion(i)}
+                      disabled={!isClickable}
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        isAnswered
+                          ? "bg-green-500 hover:bg-green-600 cursor-pointer"
+                          : isCurrent
+                          ? "bg-gradient-to-r from-primary to-purple-600"
+                          : i < currentQuestion
+                          ? "bg-gray-400 dark:bg-gray-600 cursor-pointer"
+                          : "bg-gray-200 dark:bg-gray-700 cursor-not-allowed"
+                      } ${isClickable ? "hover:scale-110" : ""}`}
+                      title={
+                        isAnswered
+                          ? `Go to question ${i + 1} (answered)`
+                          : i <= currentQuestion
+                          ? `Go to question ${i + 1}`
+                          : `Question ${i + 1} (not yet accessible)`
+                      }
+                    />
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Question Card */}
+            <Card className="max-w-xl mx-auto bg-white dark:bg-background shadow-2xl animate-in slide-in-from-bottom-4 duration-500">
+              <CardHeader>
+                <CardTitle className="text-xl font-bold bg-gradient-to-r from-primary to-purple-600 text-transparent bg-clip-text">
+                  {quizQuestions[currentQuestion].text}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex flex-col gap-4">
+                  {quizQuestions[currentQuestion].options.map(
+                    (option, index) => (
+                      <Button
+                        key={option}
+                        size="lg"
+                        className={`rounded-full font-semibold shadow transition-all duration-300 transform hover:scale-105 ${
+                          answers[quizQuestions[currentQuestion].id] === option
+                            ? "bg-gradient-to-r from-green-500 to-blue-500 text-white"
+                            : "bg-gradient-to-r from-primary to-purple-600 text-white hover:from-purple-600 hover:to-primary"
+                        }`}
+                        onClick={() => handleAnswer(option)}
+                        style={{ animationDelay: `${index * 100}ms` }}
+                      >
+                        {option}
+                      </Button>
+                    )
+                  )}
+                </div>
+
+                {/* Progress Indicator */}
+                <div className="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700 text-center">
+                  <div className="text-sm text-gray-600 dark:text-gray-400">
+                    Question {currentQuestion + 1} of {quizQuestions.length}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         )}
       </div>
     </div>
