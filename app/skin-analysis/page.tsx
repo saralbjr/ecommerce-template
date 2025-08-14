@@ -392,7 +392,7 @@ export default function ProductFinderPage() {
 
               <Button
                 size="lg"
-                className="magnet group relative text-lg px-12 py-6 rounded-full bg-gradient-to-r from-primary to-purple-600 text-white shadow-2xl transition-all duration-500 hover:scale-110 hover:rotate-1 focus:outline-none focus:ring-4 focus:ring-purple-500/40 cta-gradient cta-breathe"
+                className="magnet group relative text-lg px-12 py-6 rounded-full bg-gradient-to-r from-primary to-purple-600 text-white shadow-2xl transition-all duration-500 hover:scale-110 hover:rotate-1 focus:outline-none focus:ring-4 focus:ring-purple-500/40 cta-gradient cta-breathe overflow-hidden"
                 onClick={handleStartWithFX}
               >
                 <span className="relative z-10 font-semibold tracking-wide">
@@ -400,8 +400,8 @@ export default function ProductFinderPage() {
                 </span>
                 <span className="relative z-10 ml-2 inline-block arrow">→</span>
                 {/* Sheen sweep */}
-                <span className="pointer-events-none absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <span className="absolute -inset-1 rounded-full sheen"></span>
+                <span className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <span className="absolute inset-0 sheen"></span>
                 </span>
               </Button>
             </div>
@@ -710,13 +710,13 @@ export default function ProductFinderPage() {
         }
         @keyframes sheenMove {
           0% {
-            transform: translateX(-140%);
+            transform: translateX(-100%);
           }
           60% {
-            transform: translateX(140%);
+            transform: translateX(100%);
           }
           100% {
-            transform: translateX(140%);
+            transform: translateX(100%);
           }
         }
         .arrow {
