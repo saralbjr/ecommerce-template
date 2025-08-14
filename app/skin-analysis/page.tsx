@@ -72,12 +72,12 @@ export default function ProductFinderPage() {
     // Show loading animation for 2.5 seconds
     setTimeout(() => {
       setShowLoadingAnimation(false);
-      setQuizStarted(true);
-      setCurrentQuestion(0);
-      setAnswers({});
-      setShowResults(false);
-      setResults([]);
-      setScored([]);
+    setQuizStarted(true);
+    setCurrentQuestion(0);
+    setAnswers({});
+    setShowResults(false);
+    setResults([]);
+    setScored([]);
     }, 2500);
   };
 
@@ -221,14 +221,14 @@ export default function ProductFinderPage() {
               <h2 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary to-purple-600 text-transparent bg-clip-text">
                 Your Skin Analysis
               </h2>
-              <Button
-                variant="secondary"
-                className="px-6 py-2 rounded-full font-semibold shadow hover:bg-gradient-to-r hover:from-primary hover:to-purple-600 hover:text-white"
-                onClick={handleRestart}
-              >
-                Restart Quiz
-              </Button>
-            </div>
+                <Button
+                  variant="secondary"
+                  className="px-6 py-2 rounded-full font-semibold shadow hover:bg-gradient-to-r hover:from-primary hover:to-purple-600 hover:text-white"
+                  onClick={handleRestart}
+                >
+                  Restart Quiz
+                </Button>
+              </div>
 
             <div className="flex flex-wrap gap-3 mb-8">
               {results.map((res) => (
@@ -241,61 +241,61 @@ export default function ProductFinderPage() {
               ))}
             </div>
 
-            <h3 className="text-xl font-semibold mb-4 bg-gradient-to-r from-primary to-purple-600 text-transparent bg-clip-text">
-              Recommended Products
-            </h3>
-            {loadingProducts ? (
-              <p className="text-center text-muted-foreground">
-                Loading products...
-              </p>
-            ) : scored.length === 0 ? (
-              <p className="text-center text-muted-foreground">
-                No matching products found for your skin concerns.
-              </p>
-            ) : (
+                <h3 className="text-xl font-semibold mb-4 bg-gradient-to-r from-primary to-purple-600 text-transparent bg-clip-text">
+                  Recommended Products
+                </h3>
+                {loadingProducts ? (
+                  <p className="text-center text-muted-foreground">
+                    Loading products...
+                  </p>
+                ) : scored.length === 0 ? (
+                  <p className="text-center text-muted-foreground">
+                    No matching products found for your skin concerns.
+                  </p>
+                ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-8">
                 {scored.slice(0, 12).map((rec) => (
-                  <div
-                    key={rec.product._id}
-                    className="flex flex-col space-y-4"
-                  >
-                    <div className="flex-shrink-0">
-                      <ProductCard product={rec.product} />
-                    </div>
-                    <Card className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-950/50 dark:to-purple-950/50 border-blue-200 dark:border-blue-800 flex-shrink-0">
-                      <CardContent className="p-4">
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between">
-                            <h4 className="font-semibold text-sm text-blue-700 dark:text-blue-300">
-                              Why this product?
-                            </h4>
-                            <Badge className="bg-gradient-to-r from-green-500 to-blue-500 text-white text-xs">
-                              {Math.round(rec.score * 100)}% Match
-                            </Badge>
-                          </div>
-                          {rec.contributingConditions.length > 0 && (
-                            <div className="text-xs text-gray-600 dark:text-gray-400">
-                              <span className="font-medium">
-                                Conditions matched:
-                              </span>{" "}
-                              {rec.contributingConditions
-                                .map((c) => c.condition)
-                                .join(", ")}
-                            </div>
-                          )}
-                          {rec.matchedTags.length > 0 && (
-                            <div className="text-xs text-gray-600 dark:text-gray-400">
-                              <span className="font-medium">Matched tags:</span>{" "}
-                              {rec.matchedTags.join(", ")}
-                            </div>
-                          )}
+                      <div
+                        key={rec.product._id}
+                        className="flex flex-col space-y-4"
+                      >
+                        <div className="flex-shrink-0">
+                          <ProductCard product={rec.product} />
                         </div>
-                      </CardContent>
-                    </Card>
+                        <Card className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-950/50 dark:to-purple-950/50 border-blue-200 dark:border-blue-800 flex-shrink-0">
+                          <CardContent className="p-4">
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between">
+                                <h4 className="font-semibold text-sm text-blue-700 dark:text-blue-300">
+                                  Why this product?
+                                </h4>
+                                <Badge className="bg-gradient-to-r from-green-500 to-blue-500 text-white text-xs">
+                                  {Math.round(rec.score * 100)}% Match
+                                </Badge>
+                              </div>
+                              {rec.contributingConditions.length > 0 && (
+                                <div className="text-xs text-gray-600 dark:text-gray-400">
+                                  <span className="font-medium">
+                                    Conditions matched:
+                                  </span>{" "}
+                                  {rec.contributingConditions
+                                    .map((c) => c.condition)
+                                    .join(", ")}
+                                </div>
+                              )}
+                              {rec.matchedTags.length > 0 && (
+                                <div className="text-xs text-gray-600 dark:text-gray-400">
+                              <span className="font-medium">Matched tags:</span>{" "}
+                                  {rec.matchedTags.join(", ")}
+                                </div>
+                              )}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            )}
+                )}
           </section>
         ) : (
           <div className="space-y-6">
@@ -363,28 +363,28 @@ export default function ProductFinderPage() {
 
             {/* Question Card */}
             <Card className="max-w-xl mx-auto bg-white dark:bg-background shadow-2xl animate-in slide-in-from-bottom-4 duration-500">
-              <CardHeader>
-                <CardTitle className="text-xl font-bold bg-gradient-to-r from-primary to-purple-600 text-transparent bg-clip-text">
+            <CardHeader>
+              <CardTitle className="text-xl font-bold bg-gradient-to-r from-primary to-purple-600 text-transparent bg-clip-text">
                   {quizQuestions[currentQuestion].text}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="flex flex-col gap-4">
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="flex flex-col gap-4">
                   {quizQuestions[currentQuestion].options.map(
                     (option, index) => (
-                      <Button
-                        key={option}
-                        size="lg"
+                  <Button
+                    key={option}
+                    size="lg"
                         className={`rounded-full font-semibold shadow transition-all duration-300 transform hover:scale-105 ${
                           answers[quizQuestions[currentQuestion].id] === option
                             ? "bg-gradient-to-r from-green-500 to-blue-500 text-white"
                             : "bg-gradient-to-r from-primary to-purple-600 text-white hover:from-purple-600 hover:to-primary"
                         }`}
-                        onClick={() => handleAnswer(option)}
+                    onClick={() => handleAnswer(option)}
                         style={{ animationDelay: `${index * 100}ms` }}
-                      >
-                        {option}
-                      </Button>
+                  >
+                    {option}
+                  </Button>
                     )
                   )}
                 </div>
@@ -394,9 +394,9 @@ export default function ProductFinderPage() {
                   <div className="text-sm text-gray-600 dark:text-gray-400">
                     Question {currentQuestion + 1} of {quizQuestions.length}
                   </div>
-                </div>
-              </CardContent>
-            </Card>
+              </div>
+            </CardContent>
+          </Card>
           </div>
         )}
       </div>
