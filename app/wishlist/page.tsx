@@ -196,7 +196,7 @@ export default function WishlistPage() {
                       </div>
 
                       <p className="text-2xl font-bold text-primary">
-                        ${item.product.price.toFixed(2)}
+                        Rs.{item.product.price.toFixed(2)}
                       </p>
 
                       <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2">
