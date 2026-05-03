@@ -1,15 +1,19 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { Button } from "@/components/ui/button";
 import { Award, TrendingUp, Shield } from "lucide-react";
 import { ProductCard } from "@/components/products/product-card";
 import { HeroCarousel } from "@/components/hero-carousel";
 
 export default async function Home() {
+  const requestHeaders = await headers();
+  const host = requestHeaders.get("host") || "localhost:3000";
+  const protocol = host.includes("localhost") ? "http" : "https";
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || `${protocol}://${host}`;
+
   // Fetch 4 most recent products from the database
   const res = await fetch(
-    `${
-      process.env.NEXT_PUBLIC_BASE_URL || ""
-    }/api/products?limit=4&sortBy=createdAt&sortOrder=desc`,
+    `${baseUrl}/api/products?limit=4&sortBy=createdAt&sortOrder=desc`,
     { cache: "no-store" }
   );
   const data = await res.json();

@@ -10,6 +10,38 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { AdminLayoutWrapper } from "@/components/layout/admin-layout-wrapper";
 
+if (typeof window === "undefined") {
+  const globalScope = globalThis as {
+    localStorage?: {
+      getItem?: (key: string) => string | null;
+      setItem?: (key: string, value: string) => void;
+      removeItem?: (key: string) => void;
+      clear?: () => void;
+      key?: (index: number) => string | null;
+      length?: number;
+    };
+  };
+
+  const storage = globalScope.localStorage;
+  const hasValidMethods =
+    storage &&
+    typeof storage.getItem === "function" &&
+    typeof storage.setItem === "function" &&
+    typeof storage.removeItem === "function";
+
+  // Guard SSR against broken Node localStorage flags/environment.
+  if (!hasValidMethods) {
+    globalScope.localStorage = {
+      getItem: () => null,
+      setItem: () => undefined,
+      removeItem: () => undefined,
+      clear: () => undefined,
+      key: () => null,
+      length: 0,
+    };
+  }
+}
+
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
